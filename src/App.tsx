@@ -19,6 +19,7 @@ import Feedbackform from "./pages/Feedbackform";
 import Andrology from "./pages/Andrology";
 import Socials from "./pages/Socials";
 import Renal from "./pages/RenalDialysisSpa";
+import CardiologyPage from './pages/CardiologyPage';
 
 const App = () => {
   return (
@@ -47,6 +48,7 @@ const App = () => {
         <Route path="/andrology" element={<Andrology />} />
         <Route path="/socials" element={<Socials />} />
         <Route path="/renaldialysisspa" element={<Renal />} />
+        <Route path="/services/cardiology" element={<CardiologyPage />} />
       </Routes>
     </div>
   );

@@ -126,10 +126,11 @@ const servicesData: Service[] = [
   },
   {
     id: 9,
-    title: "Orthopaedics & Trauma",
-    image: "/24.jpg",
+    title: "Cardiology",
+    image: "/27.jpg",
     description:
-      "Specialist treatment for bones, joints, muscles and injuries.",
+      "Comprehensive cardiovascular care, heart health assessment and management of cardiovascular conditions.",
+    url: "/services/cardiology",
   },
   {
     id: 10,

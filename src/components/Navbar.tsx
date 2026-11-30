@@ -136,7 +136,7 @@ const Navbar = () => {
               </Link>
 
               <Link
-                to="/why-us"
+                to="/whyus"
                 className="
                   block
                   border-b
@@ -501,6 +501,25 @@ const Navbar = () => {
                   Renal Dialysis Spa
                 </Link>
 
+                {/* CARDIOLOGY */}
+                <Link
+                  to="/services/cardiology"
+                  className="
+                    block
+                    px-5
+                    py-3
+                    text-sm
+                    text-gray-700
+                    transition-colors
+                    duration-200
+                    hover:bg-cyan-50
+                    hover:text-cyan-700
+                    sm:border-r
+                  "
+                >
+                  Cardiology
+                </Link>
+
               </div>
             </div>
           </div>
@@ -667,7 +686,7 @@ const Navbar = () => {
                   </Link>
 
                   <Link
-                    to="/why-us"
+                    to="/whyus"
                     onClick={closeMobileMenu}
                     className="
                       block
@@ -963,6 +982,24 @@ const Navbar = () => {
                     "
                   >
                     Renal Dialysis Spa
+                  </Link>
+
+                  {/* CARDIOLOGY */}
+                  <Link
+                    to="/services/cardiology"
+                    onClick={closeMobileMenu}
+                    className="
+                      block
+                      rounded-md
+                      px-4
+                      py-3
+                      text-sm
+                      text-gray-600
+                      hover:bg-cyan-50
+                      hover:text-cyan-700
+                    "
+                  >
+                    Cardiology
                   </Link>
 
                 </div>

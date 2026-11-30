@@ -1,0 +1,916 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --cardio-navy: #092957;
+    --cardio-blue: #0d477a;
+    --cardio-cyan: #0799b5;
+    --cardio-ink: #142b43;
+    --cardio-muted: #64778a;
+    --cardio-pale: #eff8fa;
+    --cardio-line: #dce8ed
+}
+
+.cardiology-page {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cardio-ink);
+    overflow: hidden;
+    background: #fff
+}
+
+.cardiology-page * {
+    box-sizing: border-box
+}
+
+.cardiology-page a {
+    text-decoration: none
+}
+
+.cardio-shell {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto
+}
+
+.cardio-section {
+    padding: 100px 0
+}
+
+.cardio-hero {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(115deg, #f4fafb 0%, #fff 58%, #e9f6f8 100%);
+    padding: 78px 0 86px;
+    overflow: hidden
+}
+
+.cardio-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 68px;
+    position: relative;
+    z-index: 2
+}
+
+.cardio-eyebrow,
+.cardio-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    color: var(--cardio-cyan)
+}
+
+.cardio-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px
+}
+
+.cardio-eyebrow span {
+    width: 27px;
+    height: 2px;
+    background: var(--cardio-cyan)
+}
+
+.cardio-hero h1,
+.cardio-section h2,
+.cardio-final-cta h2 {
+    font-family: Manrope, sans-serif;
+    letter-spacing: -1.8px
+}
+
+.cardio-hero h1 {
+    font-size: clamp(43px, 5vw, 66px);
+    line-height: 1.1;
+    color: var(--cardio-navy);
+    margin: 24px 0 20px;
+    font-weight: 800
+}
+
+.cardio-hero h1 em {
+    font-style: normal;
+    color: var(--cardio-cyan)
+}
+
+.cardio-lead {
+    font-size: 16px;
+    line-height: 1.85;
+    color: #5d7184;
+    max-width: 500px;
+    margin: 0
+}
+
+.cardio-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 32px
+}
+
+.cardio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    border-radius: 5px;
+    padding: 15px 21px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .25s ease
+}
+
+.cardio-btn-primary {
+    background: var(--cardio-navy);
+    color: #fff;
+    box-shadow: 0 10px 24px #09295725
+}
+
+.cardio-btn-primary:hover {
+    background: var(--cardio-cyan);
+    transform: translateY(-2px)
+}
+
+.cardio-text-link,
+.cardio-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cardio-navy);
+    font-size: 13px;
+    font-weight: 700
+}
+
+.cardio-text-link:hover,
+.cardio-inline-link:hover {
+    color: var(--cardio-cyan)
+}
+
+.cardio-trust-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 38px;
+    color: #60758a;
+    font-size: 11px;
+    font-weight: 600
+}
+
+.cardio-trust-row span {
+    display: flex;
+    align-items: center;
+    gap: 7px
+}
+
+.cardio-trust-row svg {
+    color: var(--cardio-cyan)
+}
+
+.cardio-hero-visual {
+    height: 490px;
+    position: relative;
+    border-radius: 8px 8px 90px 8px;
+    overflow: visible
+}
+
+.cardio-hero-visual>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    border-radius: 8px 8px 90px 8px;
+    box-shadow: 0 25px 65px #09295720
+}
+
+.cardio-image-shade {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px 8px 90px 8px;
+    background: linear-gradient(0deg, #06274866, transparent 45%)
+}
+
+.cardio-floating-note {
+    position: absolute;
+    left: -36px;
+    bottom: 38px;
+    background: #fff;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-radius: 7px;
+    box-shadow: 0 14px 40px #09295720
+}
+
+.cardio-note-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #e7f7f8;
+    color: var(--cardio-cyan);
+    border-radius: 50%
+}
+
+.cardio-floating-note b,
+.cardio-floating-note small {
+    display: block
+}
+
+.cardio-floating-note b {
+    font: 700 13px Manrope;
+    color: var(--cardio-navy)
+}
+
+.cardio-floating-note small {
+    font-size: 10px;
+    color: var(--cardio-muted);
+    margin-top: 4px
+}
+
+.cardio-pulse-line {
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px
+}
+
+.cardio-hero-orb {
+    position: absolute;
+    border: 1px solid #0a9ab31c;
+    border-radius: 50%;
+    z-index: -1
+}
+
+.cardio-orb-one {
+    width: 380px;
+    height: 380px;
+    right: -180px;
+    top: -160px
+}
+
+.cardio-orb-two {
+    width: 250px;
+    height: 250px;
+    left: -150px;
+    bottom: -160px
+}
+
+.cardio-intro-grid {
+    display: grid;
+    grid-template-columns: 150px 1fr 350px;
+    gap: 42px;
+    align-items: start
+}
+
+.cardio-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--cardio-cyan);
+    padding-top: 12px
+}
+
+.cardio-section-label div {
+    width: 42px;
+    height: 2px;
+    background: var(--cardio-cyan);
+    margin-top: 17px
+}
+
+.cardio-section h2 {
+    font-size: clamp(32px, 3.5vw, 45px);
+    line-height: 1.2;
+    color: var(--cardio-navy);
+    margin: 13px 0 22px;
+    font-weight: 800
+}
+
+.cardio-intro-content h2 span,
+.cardio-conditions-copy h2 span,
+.cardio-approach-heading h2 span,
+.cardio-faq h2 span {
+    color: var(--cardio-cyan)
+}
+
+.cardio-intro-content p,
+.cardio-conditions-copy>p,
+.cardio-faq-grid>div>p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--cardio-muted);
+    margin: 0 0 14px
+}
+
+.cardio-intro-content .cardio-inline-link {
+    margin-top: 13px
+}
+
+.cardio-intro-photo {
+    height: 340px;
+    position: relative;
+    margin-top: 15px
+}
+
+.cardio-intro-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px
+}
+
+.cardio-photo-caption {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+    background: #fff;
+    color: var(--cardio-navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px
+}
+
+.cardio-photo-caption svg {
+    color: var(--cardio-cyan)
+}
+
+.cardio-services {
+    background: #f3f9fa
+}
+
+.cardio-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 38px
+}
+
+.cardio-section-heading h2 {
+    margin: 12px 0 0
+}
+
+.cardio-section-heading>p {
+    max-width: 390px;
+    color: var(--cardio-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 6px
+}
+
+.cardio-service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px
+}
+
+.cardio-service-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e4eef0;
+    padding: 28px 25px 26px;
+    min-height: 240px;
+    border-radius: 5px;
+    transition: .25s ease
+}
+
+.cardio-service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #0929570d;
+    border-color: #b6dce2
+}
+
+.cardio-service-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    background: #eaf7f8;
+    color: var(--cardio-cyan);
+    border-radius: 5px;
+    margin-bottom: 24px
+}
+
+.cardio-card-number {
+    position: absolute;
+    right: 24px;
+    top: 27px;
+    font: 700 11px Manrope;
+    color: #b5c7d0
+}
+
+.cardio-service-card h3 {
+    font: 700 16px Manrope;
+    color: var(--cardio-navy);
+    margin: 0 0 11px
+}
+
+.cardio-service-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--cardio-muted);
+    margin: 0;
+    max-width: 300px
+}
+
+.cardio-service-card>a {
+    position: absolute;
+    bottom: 23px;
+    right: 23px;
+    color: var(--cardio-cyan)
+}
+
+.cardio-small-print {
+    font-size: 10px;
+    color: #8294a1;
+    margin: 20px 0 0;
+    line-height: 1.6
+}
+
+.cardio-conditions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 85px;
+    align-items: center
+}
+
+.cardio-conditions-image {
+    height: 470px;
+    position: relative
+}
+
+.cardio-conditions-image>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px
+}
+
+.cardio-image-stamp {
+    position: absolute;
+    right: -25px;
+    bottom: 30px;
+    background: var(--cardio-cyan);
+    color: #fff;
+    padding: 19px 23px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 5px;
+    font: 700 12px/1.4 Manrope;
+    box-shadow: 0 10px 25px #0799b544
+}
+
+.cardio-conditions-copy h2 {
+    max-width: 500px
+}
+
+.cardio-condition-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 12px;
+    margin: 28px 0 34px
+}
+
+.cardio-condition-list div {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #41576b;
+    line-height: 1.5
+}
+
+.cardio-condition-list svg {
+    color: var(--cardio-cyan);
+    flex: none
+}
+
+.cardio-btn-outline {
+    border: 1px solid #b8d4dd;
+    color: var(--cardio-navy);
+    background: #fff
+}
+
+.cardio-btn-outline:hover {
+    border-color: var(--cardio-cyan);
+    color: var(--cardio-cyan)
+}
+
+.cardio-approach {
+    background: #f4f9fa
+}
+
+.cardio-approach-heading {
+    text-align: center
+}
+
+.cardio-approach-heading h2 {
+    margin: 13px 0 48px
+}
+
+.cardio-approach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px
+}
+
+.cardio-approach-grid article {
+    position: relative;
+    background: #fff;
+    padding: 31px 29px 30px;
+    border-radius: 5px;
+    border: 1px solid #e3edf0
+}
+
+.cardio-approach-grid article>span {
+    position: absolute;
+    right: 25px;
+    top: 24px;
+    color: #c1d2d8;
+    font: 800 14px Manrope
+}
+
+.cardio-approach-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    background: #e9f7f8;
+    color: var(--cardio-cyan);
+    border-radius: 50%;
+    margin-bottom: 24px
+}
+
+.cardio-approach-grid h3 {
+    font: 700 17px Manrope;
+    color: var(--cardio-navy);
+    margin: 0 0 10px
+}
+
+.cardio-approach-grid p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--cardio-muted);
+    margin: 0
+}
+
+.cardio-emergency-strip {
+    background: #fff5f2;
+    border-top: 1px solid #f6e1dc;
+    border-bottom: 1px solid #f6e1dc;
+    padding: 23px 0
+}
+
+.cardio-emergency-strip .cardio-shell {
+    display: flex;
+    align-items: center;
+    gap: 18px
+}
+
+.cardio-emergency-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #ffe5de;
+    color: #cf563f;
+    flex: none
+}
+
+.cardio-emergency-strip b {
+    font: 700 13px Manrope;
+    color: #883d31
+}
+
+.cardio-emergency-strip p {
+    font-size: 11px;
+    color: #896d67;
+    line-height: 1.6;
+    margin: 4px 0 0
+}
+
+.cardio-emergency-strip a {
+    margin-left: auto;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #b34836;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.cardio-faq-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 100px
+}
+
+.cardio-faq-grid>div>p {
+    max-width: 340px
+}
+
+.cardio-faq-grid .cardio-inline-link {
+    margin-top: 16px
+}
+
+.cardio-faq-list details {
+    border-bottom: 1px solid var(--cardio-line);
+    padding: 20px 0
+}
+
+.cardio-faq-list details:first-child {
+    border-top: 1px solid var(--cardio-line)
+}
+
+.cardio-faq-list summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    font: 700 13px Manrope;
+    color: var(--cardio-navy)
+}
+
+.cardio-faq-list summary::-webkit-details-marker {
+    display: none
+}
+
+.cardio-faq-list summary svg {
+    color: var(--cardio-cyan);
+    transition: transform .2s;
+    flex: none
+}
+
+.cardio-faq-list details[open] summary svg {
+    transform: rotate(180deg)
+}
+
+.cardio-faq-list details p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--cardio-muted);
+    max-width: 650px;
+    margin: 13px 35px 0 0
+}
+
+.cardio-final-cta {
+    background: linear-gradient(110deg, #092957, #0d477a);
+    padding: 54px 0;
+    color: #fff
+}
+
+.cardio-final-cta-inner {
+    display: flex;
+    align-items: center;
+    gap: 25px
+}
+
+.cardio-cta-mark {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffffff16;
+    color: #65d1dc;
+    flex: none
+}
+
+.cardio-final-cta-inner>div:nth-child(2) {
+    flex: 1
+}
+
+.cardio-final-cta-inner>div:nth-child(2)>span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #72d6de;
+    font-weight: 700
+}
+
+.cardio-final-cta h2 {
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.25;
+    color: #fff;
+    margin: 8px 0
+}
+
+.cardio-final-cta p {
+    font-size: 12px;
+    color: #d0deeb;
+    margin: 0
+}
+
+.cardio-btn-white {
+    background: #fff;
+    color: var(--cardio-navy);
+    white-space: nowrap
+}
+
+.cardio-btn-white:hover {
+    background: #6ed2dc;
+    transform: translateY(-2px)
+}
+
+@media(max-width:950px) {
+    .cardio-hero-grid {
+        gap: 35px
+    }
+
+    .cardio-hero-visual {
+        height: 420px
+    }
+
+    .cardio-intro-grid {
+        grid-template-columns: 110px 1fr 280px;
+        gap: 25px
+    }
+
+    .cardio-conditions-grid {
+        gap: 50px
+    }
+
+    .cardio-faq-grid {
+        gap: 55px
+    }
+}
+
+@media(max-width:720px) {
+    .cardio-shell {
+        width: min(100% - 36px, 560px)
+    }
+
+    .cardio-section {
+        padding: 70px 0
+    }
+
+    .cardio-hero {
+        padding: 58px 0 70px
+    }
+
+    .cardio-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 38px
+    }
+
+    .cardio-hero h1 {
+        font-size: clamp(42px, 11vw, 58px)
+    }
+
+    .cardio-hero-visual {
+        height: 390px;
+        margin: 0 8px 0 22px
+    }
+
+    .cardio-floating-note {
+        left: -22px;
+        bottom: 22px
+    }
+
+    .cardio-trust-row {
+        gap: 15px
+    }
+
+    .cardio-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 17px
+    }
+
+    .cardio-section-label {
+        padding: 0
+    }
+
+    .cardio-section-label div {
+        margin-top: 10px
+    }
+
+    .cardio-intro-content h2 {
+        margin-top: 0
+    }
+
+    .cardio-intro-photo {
+        height: 320px;
+        margin-top: 12px
+    }
+
+    .cardio-section-heading {
+        display: block
+    }
+
+    .cardio-section-heading>p {
+        margin-top: 13px
+    }
+
+    .cardio-service-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .cardio-service-card {
+        min-height: 250px;
+        padding: 23px 18px
+    }
+
+    .cardio-conditions-grid {
+        grid-template-columns: 1fr;
+        gap: 45px
+    }
+
+    .cardio-conditions-image {
+        height: 390px;
+        margin-right: 18px
+    }
+
+    .cardio-conditions-copy h2 {
+        max-width: 550px
+    }
+
+    .cardio-approach-grid {
+        grid-template-columns: 1fr;
+        gap: 13px
+    }
+
+    .cardio-approach-heading h2 {
+        margin-bottom: 32px
+    }
+
+    .cardio-emergency-strip .cardio-shell {
+        align-items: flex-start;
+        flex-wrap: wrap
+    }
+
+    .cardio-emergency-strip .cardio-shell>div:nth-child(2) {
+        flex: 1;
+        min-width: 200px
+    }
+
+    .cardio-emergency-strip a {
+        margin-left: 64px
+    }
+
+    .cardio-faq-grid {
+        grid-template-columns: 1fr;
+        gap: 35px
+    }
+
+    .cardio-final-cta-inner {
+        align-items: flex-start;
+        flex-wrap: wrap
+    }
+
+    .cardio-final-cta-inner>div:nth-child(2) {
+        min-width: calc(100% - 90px)
+    }
+
+    .cardio-btn-white {
+        margin-left: 87px
+    }
+}
+
+@media(max-width:430px) {
+    .cardio-service-grid {
+        grid-template-columns: 1fr
+    }
+
+    .cardio-service-card {
+        min-height: 220px
+    }
+
+    .cardio-hero-visual {
+        height: 330px
+    }
+
+    .cardio-hero-actions {
+        gap: 17px
+    }
+
+    .cardio-text-link {
+        font-size: 12px
+    }
+
+    .cardio-condition-list {
+        grid-template-columns: 1fr
+    }
+
+    .cardio-final-cta-inner>div:nth-child(2) {
+        min-width: 100%
+    }
+
+    .cardio-btn-white {
+        margin-left: 0
+    }
+}
