@@ -1133,24 +1133,39 @@ const InPersonBookNow = () => {
                 </p>
 
                 {/* Emergency phone */}
-                <a
-                  href="tel:+23470030304040"
-                  className="mx-auto mt-5 flex min-h-[55px] max-w-3xl items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-medium text-slate-600 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:text-sm"
-                >
-                  <FaPhoneAlt className="shrink-0 text-[#092957]" />
+                {/* Emergency phone */}
+<div
+  className="mx-auto mt-5 flex min-h-[55px] max-w-3xl
+  items-center justify-center gap-2 rounded-xl
+  border border-slate-200 bg-white px-4 py-3
+  text-xs font-medium text-slate-600 shadow-lg
+  transition-all duration-300 hover:-translate-y-1
+  hover:shadow-xl sm:text-sm"
+>
+  <FaPhoneAlt className="shrink-0 text-[#092957]" />
 
-                  <span>
-                    <strong>Emergency:</strong> Call{" "}
-                    <strong className="text-[#092957]">
-                      +234 815 087 1200
-                    </strong>{" "}
-                    
-                    <strong className="text-[#092957]">
-                      +234 815 087 1300
-                    </strong>{" "}
-                    for assistance.
-                  </span>
-                </a>
+  <span className="text-center">
+    <strong>Emergency:</strong> Call{" "}
+
+    <a
+      href="tel:+2348150871200"
+      className="font-bold text-[#092957] hover:underline"
+    >
+      +234 815 087 1200
+    </a>
+
+    {" or "}
+
+    <a
+      href="tel:+2348150871300"
+      className="font-bold text-[#092957] hover:underline"
+    >
+      +234 815 087 1300
+    </a>
+
+    {" "}for assistance.
+  </span>
+</div>
               </motion.div>
             </div>
 
