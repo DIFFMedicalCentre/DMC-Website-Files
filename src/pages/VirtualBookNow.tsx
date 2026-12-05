@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Turnstile } from "@marsidev/react-turnstile";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
@@ -33,8 +34,8 @@ const consultants: Consultant[] = [
     id: "john-idahosa",
     name: "Dr. John Idahosa",
     role: "Chief Medical Director",
-    fee: 200,
-    currency: "USD",
+    fee: 300000,
+    currency: "NGN",
     category: "Consultants",
     initials: "JI",
   },
@@ -100,6 +101,10 @@ const VirtualBookNow = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const [token, setToken] = useState("");
+  const [reset, setReset] = useState(0);
+  const [reference, setReference] = useState("");
+  const [requestKey] = useState(() => crypto.randomUUID());
   // Patient information
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -190,7 +195,7 @@ const VirtualBookNow = () => {
   };
 
   // Secure payment initialization request
-  const handlePayment = async () => {
+  const handleRequest = async () => {
     if (!selectedConsultant) {
       setError("Please select a consultant before proceeding.");
       return;
@@ -206,13 +211,14 @@ const VirtualBookNow = () => {
 
     try {
       const response = await fetch(
-        "/.netlify/functions/initialize-virtual-payment",
+        "/.netlify/functions/create-virtual-request",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
+            idempotencyKey: requestKey, turnstileToken: token, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
             patient: {
               firstName: firstName.trim(),
               lastName: lastName.trim(),
@@ -242,15 +248,16 @@ const VirtualBookNow = () => {
 
       const result = await response.json();
 
-      if (!response.ok || !result.authorization_url) {
+      if (!response.ok || !result.reference) {
         throw new Error(
           result.message ||
-            "Unable to initiate payment. Please try again."
+            "Unable to submit request. Please try again."
         );
       }
 
-      // Redirect to secure payment checkout.
-      window.location.href = result.authorization_url;
+      // Request only; consultant availability precedes payment.
+      setReference(result.reference);
+      setLoading(false);
     } catch (err) {
       setError(
         err instanceof Error
@@ -259,6 +266,8 @@ const VirtualBookNow = () => {
       );
 
       setLoading(false);
+      setToken("");
+      setReset(n => n + 1);
     }
   };
 
@@ -301,7 +310,7 @@ const VirtualBookNow = () => {
                 {[
                   "Patient Details",
                   "Appointment",
-                  "Review & Payment",
+                  "Review & Request",
                 ].map((label, index) => {
                   const currentStep = index + 1;
 
@@ -738,7 +747,7 @@ const VirtualBookNow = () => {
                           />
                         </Field>
 
-                        <Field label="Preferred Appointment Time">
+                        <Field label="Preferred Appointment Time (WAT)">
                           <input
                             required
                             type="time"
@@ -751,10 +760,11 @@ const VirtualBookNow = () => {
                         </Field>
                       </div>
 
+                      {appointmentDate && appointmentTime && <p className="mt-3 text-sm">Your local time: {new Date(`${toLocalDateString(appointmentDate)}T${appointmentTime}:00+01:00`).toLocaleString()}</p>}
                       <p className="mt-5 rounded-lg bg-amber-50 p-4 text-sm leading-6 text-amber-800">
                         Your preferred date and time will be checked
                         against DIFF Medical Centre's appointment availability.
-                        Selecting a time does not by itself confirm a booking.
+                        Selecting a time does not by itself confirm a booking. Offered slots can be reserved at least 30 minutes before their start, subject to consultant availability and payment verification.
                       </p>
                     </div>
 
@@ -801,7 +811,7 @@ const VirtualBookNow = () => {
 
                       <p className="text-sm leading-6 text-slate-500">
                         Please carefully review your patient details and
-                        appointment information before proceeding to payment.
+                        appointment information before submitting your request.
                       </p>
                     </div>
 
@@ -894,7 +904,7 @@ const VirtualBookNow = () => {
                     <div className="mt-6 overflow-hidden rounded-xl border border-cyan-200 bg-cyan-50">
                       <div className="p-5">
                         <p className="mb-4 text-xs font-bold uppercase tracking-wider text-cyan-800">
-                          Payment Summary
+                          Consultation Fee Estimate
                         </p>
 
                         <div className="flex items-start justify-between gap-4">
@@ -919,7 +929,7 @@ const VirtualBookNow = () => {
                         <div className="mt-5 border-t border-cyan-200 pt-4">
                           <div className="flex items-center justify-between gap-4">
                             <span className="font-bold text-[#092957]">
-                              Total Payable
+                              Estimated Fee
                             </span>
 
                             <span className="text-2xl font-extrabold text-[#092957]">
@@ -933,9 +943,7 @@ const VirtualBookNow = () => {
                       </div>
 
                       <div className="border-t border-cyan-200 bg-white/70 px-5 py-4 text-xs leading-6 text-slate-600">
-                        Payment is required before your virtual appointment
-                        can be confirmed. Your appointment remains subject to
-                        availability confirmation by DMC.
+                        No payment is collected now. Your consultant must provide availability first.
                       </div>
                     </div>
 
@@ -945,6 +953,7 @@ const VirtualBookNow = () => {
                       before proceeding.
                     </div>
 
+                    {reference ? <p role="status" className="mt-4 text-green-800">Request received. Reference: {reference}. This is not a confirmed appointment.</p> : <Turnstile key={reset} siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY} onSuccess={setToken} onExpire={() => setToken("")} onError={() => setToken("")} options={{action:"dmc_virtual_request"}} />}
                     <div className="mt-8 flex flex-col-reverse justify-between gap-3 sm:flex-row">
                       <button
                         type="button"
@@ -952,7 +961,7 @@ const VirtualBookNow = () => {
                           setError("");
                           setStep(2);
                         }}
-                        disabled={loading}
+                        disabled={loading || !!reference}
                         className="rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
                       >
                         Back
@@ -960,13 +969,13 @@ const VirtualBookNow = () => {
 
                       <button
                         type="button"
-                        disabled={loading || !selectedConsultant}
-                        onClick={handlePayment}
+                        disabled={loading || !selectedConsultant || !token || !!reference}
+                        onClick={handleRequest}
                         className="rounded-xl bg-[#092957] px-8 py-3 font-semibold text-white transition hover:bg-sky-900 disabled:cursor-not-allowed disabled:bg-slate-400"
                       >
                         {loading
-                          ? "Preparing Secure Payment..."
-                          : "Pay & Book Appointment"}
+                          ? "Submitting Request..."
+                          : "Request Virtual Appointment"}
                       </button>
                     </div>
                   </motion.div>

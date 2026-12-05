@@ -1,5 +1,6 @@
 
 import { Webhook } from 'svix';
+import { recordVirtualDelivery } from '../lib/virtual-delivery';
 
 // Supported Resend webhook events
 const supportedEvents = new Set<string>([
@@ -295,8 +296,13 @@ export default async function handler(
     const recorded: unknown =
       await response.json();
 
-    // Allow Resend to retry unmatched notifications
+    // Preserve the existing physical path; only a verified, unmatched event
+    // may reach the restricted virtual delivery RPC.
     if (recorded !== true) {
+      if (recorded === false && await recordVirtualDelivery(eventId, emailId, event.type, eventAt)) {
+        console.info('DMC virtual delivery event recorded:', event.type);
+        return respond(200, 'Webhook processed successfully.');
+      }
       console.warn(
         'DMC webhook notification not yet matched'
       );

@@ -21,6 +21,8 @@ import Socials from "./pages/Socials";
 import Renal from "./pages/RenalDialysisSpa";
 import CardiologyPage from './pages/CardiologyPage';
 
+import VirtualPortal from "./pages/VirtualPortal";
+
 const App = () => {
   return (
     <div>
@@ -41,6 +43,8 @@ const App = () => {
         <Route path="/consultant/:id" element={<ConsultantDetails />} />
         <Route path="/obstetrics-gynecology" element={<Obgyn />} />
         <Route path="/virtualbooknow" element={<VirtualBookNow />} />
+        <Route path="/virtual-portal" element={<VirtualPortal />} />
+        <Route path="/virtual-payment-return" element={<VirtualPortal paymentReturn />} />
         <Route path="/contactus" element={<ContactUs />} />
        
         <Route path="/feedbackform" element={<Feedbackform />} />

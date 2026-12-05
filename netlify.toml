@@ -3,7 +3,26 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+[functions.create-virtual-request]
+  included_files = ["supabase-virtual-ca.crt"]
+
+[functions.virtual-portal]
+  included_files = ["supabase-virtual-ca.crt"]
+
+[functions.virtual-mail-worker]
+  included_files = ["supabase-virtual-ca.crt"]
+
+[functions.virtual-meeting-worker]
+  included_files = ["supabase-virtual-ca.crt"]
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Payment return parameters are untrusted and should not be forwarded to other sites.
+[[headers]]
+  for = "/virtual-payment-return"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
