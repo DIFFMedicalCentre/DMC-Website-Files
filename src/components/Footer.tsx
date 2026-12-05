@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { ShieldCheck } from "lucide-react";
 import { FaFacebookF, FaYoutube, FaInstagram } from "react-icons/fa";
 
 const Footer = () => {
@@ -84,7 +86,12 @@ const Footer = () => {
 
         {/* Footer Bottom */}
         <div className="mt-8 text-center border-t border-gray-700 pt-4">
-          <p>&copy; 2026 DIFF Medical Centre, Inc. All Rights Reserved.</p>
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <p>&copy; 2026 DIFF Medical Centre, Inc. All Rights Reserved.</p>
+            <Link to="/privacy-policy" className="inline-flex items-center gap-2 rounded px-1 py-1 text-sm font-medium text-cyan-100 underline decoration-cyan-300/70 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <ShieldCheck size={16} aria-hidden="true" /> Privacy Policy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

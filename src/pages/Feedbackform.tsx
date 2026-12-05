@@ -1,3 +1,4 @@
+import PrivacyNotice from "../components/PrivacyNotice";
 import Navbar from "../components/Navbar";
 import { useNavigate } from "react-router-dom";
 import type { FormEvent } from "react";
@@ -24,6 +25,7 @@ const Feedbackform = () => {
           services. We appreciate your time!
         </p>
 
+        <PrivacyNotice purpose="feedback" />
         <form
           onSubmit={handleSubmit}
           name="feedback"

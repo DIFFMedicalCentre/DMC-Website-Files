@@ -22,6 +22,7 @@ import Renal from "./pages/RenalDialysisSpa";
 import CardiologyPage from './pages/CardiologyPage';
 
 import VirtualPortal from "./pages/VirtualPortal";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 const App = () => {
   return (
@@ -48,6 +49,7 @@ const App = () => {
         <Route path="/contactus" element={<ContactUs />} />
        
         <Route path="/feedbackform" element={<Feedbackform />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="*" element={<NoPage />} />
         <Route path="/andrology" element={<Andrology />} />
         <Route path="/socials" element={<Socials />} />

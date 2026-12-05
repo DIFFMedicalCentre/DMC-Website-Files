@@ -1,3 +1,4 @@
+import PrivacyNotice from "../components/PrivacyNotice";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -304,6 +305,8 @@ const VirtualBookNow = () => {
 
             {/* MAIN FORM */}
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+
+              <PrivacyNotice purpose="appointment" />
 
               {/* PROGRESS */}
               <div className="mb-8 grid grid-cols-3 gap-2">

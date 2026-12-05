@@ -1,3 +1,4 @@
+import PrivacyNotice from "../components/PrivacyNotice";
 import { useEffect, useRef, useState } from "react";
 import Footer from "../components/Footer";
 import { motion, AnimatePresence } from "framer-motion";
@@ -982,6 +983,8 @@ const InPersonBookNow = () => {
             </p>
           </motion.div>
 
+          <PrivacyNotice purpose="appointment" />
+
           {/* =====================================================
               PROGRESS SECTION — simple bar matching the reference
           ===================================================== */}
@@ -1131,7 +1134,11 @@ const InPersonBookNow = () => {
                   <span>
                     <strong>Emergency:</strong> Call{" "}
                     <strong className="text-[#092957]">
-                      +234 700 303 04040
+                      +234 815 087 1200
+                    </strong>{" "}
+                    
+                    <strong className="text-[#092957]">
+                      +234 815 087 1300
                     </strong>{" "}
                     for assistance.
                   </span>

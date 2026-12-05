@@ -1,3 +1,4 @@
+import PrivacyNotice from "../components/PrivacyNotice";
 import Navbar from "../components/Navbar";
 import { SiGooglemaps } from "react-icons/si";
 import { motion } from "framer-motion";
@@ -43,6 +44,7 @@ const ContactUs = () => {
         <div className="w-full lg:w-1/2 mx-auto p-6 bg-white shadow-lg rounded-lg">
           <h1 className="text-2xl font-bold text-center mb-6">Contact Us</h1>
 
+          <PrivacyNotice purpose="contact" />
           <form className="space-y-4">
             <div>
               <label
