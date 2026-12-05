@@ -1,8 +1,10 @@
+import AppointmentTerms from "../components/AppointmentTerms";
+import { APPOINTMENT_TERMS_REQUIRED, APPOINTMENT_TERMS_VERSION } from "../lib/appointment-terms";
 import PrivacyNotice from "../components/PrivacyNotice";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Turnstile } from "@marsidev/react-turnstile";
 import DatePicker from "react-datepicker";
@@ -99,6 +101,8 @@ const formatCurrency = (amount: number, currency: Currency) =>
 
 const VirtualBookNow = () => {
   const [step, setStep] = useState(1);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  useEffect(() => { if (step !== 3) setTermsAccepted(false); }, [step]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -197,6 +201,15 @@ const VirtualBookNow = () => {
 
   // Secure payment initialization request
   const handleRequest = async () => {
+    if (step !== 3 || loading || reference) return;
+    if (!termsAccepted) {
+      setError(APPOINTMENT_TERMS_REQUIRED);
+      return;
+    }
+    if (!token) {
+      setError("Please complete the security verification.");
+      return;
+    }
     if (!selectedConsultant) {
       setError("Please select a consultant before proceeding.");
       return;
@@ -219,6 +232,7 @@ const VirtualBookNow = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
+            termsAcceptance: { accepted: termsAccepted, version: APPOINTMENT_TERMS_VERSION },
             idempotencyKey: requestKey, turnstileToken: token, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
             patient: {
               firstName: firstName.trim(),
@@ -957,6 +971,7 @@ const VirtualBookNow = () => {
                     </div>
 
                     {reference ? <p role="status" className="mt-4 text-green-800">Request received. Reference: {reference}. This is not a confirmed appointment.</p> : <Turnstile key={reset} siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY} onSuccess={setToken} onExpire={() => setToken("")} onError={() => setToken("")} options={{action:"dmc_virtual_request"}} />}
+                    {!reference && <AppointmentTerms mode="virtual" accepted={termsAccepted} onChange={setTermsAccepted} disabled={loading} />}
                     <div className="mt-8 flex flex-col-reverse justify-between gap-3 sm:flex-row">
                       <button
                         type="button"
@@ -972,7 +987,7 @@ const VirtualBookNow = () => {
 
                       <button
                         type="button"
-                        disabled={loading || !selectedConsultant || !token || !!reference}
+                        disabled={loading || !selectedConsultant || !token || !termsAccepted || !!reference}
                         onClick={handleRequest}
                         className="rounded-xl bg-[#092957] px-8 py-3 font-semibold text-white transition hover:bg-sky-900 disabled:cursor-not-allowed disabled:bg-slate-400"
                       >

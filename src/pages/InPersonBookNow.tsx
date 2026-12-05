@@ -1,3 +1,5 @@
+import AppointmentTerms from "../components/AppointmentTerms";
+import { APPOINTMENT_TERMS_REQUIRED, APPOINTMENT_TERMS_VERSION } from "../lib/appointment-terms";
 import PrivacyNotice from "../components/PrivacyNotice";
 import { useEffect, useRef, useState } from "react";
 import Footer from "../components/Footer";
@@ -37,6 +39,8 @@ const InPersonBookNow = () => {
     };
   }, []);
   const [step, setStep] = useState(1);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  useEffect(() => { if (step !== 3) setTermsAccepted(false); }, [step]);
   const [submitting, setSubmitting] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
@@ -802,6 +806,10 @@ const InPersonBookNow = () => {
   const handleNext = async () => {
     if (submissionLock.current) return;
     if (step === 3) {
+      if (!termsAccepted) {
+        setSubmissionError(APPOINTMENT_TERMS_REQUIRED);
+        return;
+      }
       if (!attempt.current && (selectedConsultationDate < watDate() ||
           elapsedSlot(selectedConsultationDate, selectedConsultationTime))) {
         setSubmissionError(elapsedMessage);
@@ -846,7 +854,7 @@ const InPersonBookNow = () => {
         }
         const response = await fetch("/.netlify/functions/create-appointment", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, idempotencyKey: attempt.current.key, turnstileToken }),
+          body: JSON.stringify({ ...payload, idempotencyKey: attempt.current.key, turnstileToken, termsAcceptance: { accepted: termsAccepted, version: APPOINTMENT_TERMS_VERSION } }),
           signal: AbortSignal.timeout(25000),
         });
         const result = await response.json();
@@ -2807,6 +2815,11 @@ const InPersonBookNow = () => {
             {(step === 2 || step === 3) && submissionError && (
               <p role="alert" className="mx-5 mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{submissionError}</p>
             )}
+            {step === 3 && (
+              <div className="mx-5 sm:mx-8 lg:mx-10">
+                <AppointmentTerms mode="physical" accepted={termsAccepted} onChange={setTermsAccepted} disabled={submitting} />
+              </div>
+            )}
             {step < 4 && (
               <div className="flex items-center justify-between gap-4 border-t border-slate-100 bg-slate-50/70 px-5 py-5 sm:px-8 lg:px-10">
                 {/* Back */}
@@ -2835,11 +2848,11 @@ const InPersonBookNow = () => {
                   <motion.button
                     type="button"
                     onClick={handleNext}
-                    disabled={submitting || (step === 3 && !turnstileToken)}
+                    disabled={submitting || (step === 3 && (!turnstileToken || !termsAccepted))}
                     aria-busy={submitting}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
-                    className="inline-flex items-center gap-3 rounded-xl bg-[#092957] px-7 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:bg-cyan-700"
+                    className="inline-flex items-center gap-3 rounded-xl bg-[#092957] px-7 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#092957]"
                   >
                     {submitting ? "Submitting…" : step === 3 ? "Submit" : "Next"}
                     <FaArrowRight />

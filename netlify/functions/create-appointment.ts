@@ -1,3 +1,4 @@
+import { appointmentTermsRecord, validAppointmentTerms, APPOINTMENT_TERMS_REQUIRED } from "../../src/lib/appointment-terms";
 import { createHash } from 'node:crypto';
 import { processQueue } from '../lib/email-service';
 
@@ -185,6 +186,10 @@ export default async function handler(
       Array.isArray(b)
     ) {
       throw new Invalid('Invalid request.');
+    }
+
+    if (!validAppointmentTerms(b.termsAcceptance)) {
+      throw new Invalid(APPOINTMENT_TERMS_REQUIRED);
     }
 
     // --------------------------------------------------
@@ -611,6 +616,8 @@ export default async function handler(
           p_patient: patient,
           p_appointment: {
             ...appointment,
+            // Record acceptance after hashing so retries retain the same idempotency key.
+            booking_details: { ...appointment.booking_details, terms_acceptance: appointmentTermsRecord() },
             idempotency_key: idempotency,
           },
           p_hospital_email: DMC_NOTIFICATION_EMAIL,
