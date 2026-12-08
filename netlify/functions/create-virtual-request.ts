@@ -40,7 +40,7 @@ if (
     });
 }
   const db=virtualDb();
-  const mode=await db.query('select dmc_virtual.zoho_deployment_mode() as mode');
+  const mode=await db.query('select dmc_virtual.manual_handover_mode() as mode');
   if(mode.rows[0].mode!==virtualRuntimeMode())return json(503,{message:'Virtual requests are not yet available.'});
   const result = await db.query('SELECT dmc_virtual.create_request($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) AS result',[b.idempotencyKey,a.consultantId,a.procedure,preferred,`${p.firstName.trim()} ${p.lastName.trim()}`,p.email.trim(),p.phoneNumber.trim(),p.previousPatient==='Yes'?'existing':'new',JSON.stringify({dateOfBirth:p.dateOfBirth,gender:p.gender,address:p.address,terms_acceptance:appointmentTermsRecord()}),zone]);
   return json(200,result.rows[0].result);

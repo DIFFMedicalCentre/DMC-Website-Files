@@ -12,9 +12,6 @@
 [functions.virtual-mail-worker]
   included_files = ["supabase-virtual-ca.crt"]
 
-[functions.virtual-meeting-worker]
-  included_files = ["supabase-virtual-ca.crt"]
-
 [[redirects]]
   from = "/*"
   to = "/index.html"

@@ -27,7 +27,7 @@ export default async function handler(req:Request){
  try{
   const raw=await req.text();if(raw.length>24000)return reply(413,{message:'Request too large'});
   const b=JSON.parse(raw);if(!b||typeof b!=='object'||Array.isArray(b)||typeof b.action!=='string')return reply(400,{message:'Invalid request'});
-  const db=virtualDb();const check=await db.query('select dmc_virtual.zoho_deployment_mode() as mode');if(check.rows[0].mode!==mode)return reply(503,{message:'Portal disabled'});const hospital=process.env.DMC_VIRTUAL_HOSPITAL_EMAIL;
+  const db=virtualDb();const check=await db.query('select dmc_virtual.manual_handover_mode() as mode');if(check.rows[0].mode!==mode)return reply(503,{message:'Portal disabled'});const hospital=process.env.DMC_VIRTUAL_HOSPITAL_EMAIL;
   const paymentsEnabled=process.env.DMC_VIRTUAL_PAYMENTS_ENABLED==='true'&&(mode==='test'||(mode==='live'&&process.env.DMC_VIRTUAL_LIVE_READY==='true'))&&!!hospital;
   if(b.action.startsWith('staff_')){
    if(!paymentsEnabled)return reply(503,{message:'Payment management is disabled'});
@@ -47,14 +47,13 @@ export default async function handler(req:Request){
     const r=await db.query('select dmc_virtual.patient_review($1) as result',[hash]);return r.rows[0].result?reply(200,{...r.rows[0].result,payments_disabled:true}):reply(404,{message:'Link unavailable'});
    }
    if(mode==='live'&&Object.values(checkoutLinks).some(x=>process.env[x.env]!==x.url))return reply(503,{message:'Checkout configuration unavailable. Contact DMC.'});
-   if(mode==='live'&&b.action==='reserve'&&process.env.DMC_ZOHO_MEETINGS_ENABLED!=='true')return reply(503,{message:'Reservation temporarily unavailable. If you have paid, contact DMC; do not pay again.'});
    if(b.action==='reserve'&&(typeof b.slot_id!=='string'||!uuid.test(b.slot_id)))return reply(400,{message:'Choose an available slot'});
    if(b.action==='submit_payment'&&(typeof b.reference!=='string'||b.reference.length>128))return reply(400,{message:'Invalid transaction reference'});
    if(b.action==='submit_payment'&&b.return_reservation_id!==undefined&&(typeof b.return_reservation_id!=='string'||!uuid.test(b.return_reservation_id)))return reply(400,{message:'Invalid checkout context. Open your original appointment email.'});
    const r=await db.query('select dmc_virtual.patient_payment($1,$2,$3::jsonb,$4,$5) as result',[hash,b.action,JSON.stringify({slot_id:b.slot_id,reference:b.reference,return_reservation_id:b.return_reservation_id}),hospital,mode]);
    const data=r.rows[0].result;if(!data)return reply(404,{message:'Link unavailable. Contact DMC if you have paid.'});
    if(data.submission_error==='reference_used')return reply(409,{message:'This reference has already been used. Check your receipt or contact DMC. Do not make another payment.'});
-   if(mode==='live'&&data.eligible&&data.reservation?.status==='held'&&!data.payment&&data.currency==='NGN'&&process.env.DMC_ZOHO_MEETINGS_ENABLED==='true')data.checkout_url=checkoutLinks[String(data.fee_minor)]?.url;
+   if(mode==='live'&&data.eligible&&data.reservation?.status==='held'&&!data.payment&&data.currency==='NGN')data.checkout_url=checkoutLinks[String(data.fee_minor)]?.url;
    return reply(200,data);
   }
   if(!['review','respond'].includes(b.action))return reply(400,{message:'Invalid action'});

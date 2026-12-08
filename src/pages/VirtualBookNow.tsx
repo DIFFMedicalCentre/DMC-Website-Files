@@ -970,7 +970,7 @@ const VirtualBookNow = () => {
                       before proceeding.
                     </div>
 
-                    {reference ? <p role="status" className="mt-4 text-green-800">Request received. Reference: {reference}. This is not a confirmed appointment.</p> : <Turnstile key={reset} siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY} onSuccess={setToken} onExpire={() => setToken("")} onError={() => setToken("")} options={{action:"dmc_virtual_request"}} />}
+                    {reference ? <p role="status" className="mt-4 text-green-800">Request received. Reference: {reference}. This is not a confirmed appointment. After availability and verified payment, your consultant will send your private Zoho Meeting invitation directly.</p> : <Turnstile key={reset} siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY} onSuccess={setToken} onExpire={() => setToken("")} onError={() => setToken("")} options={{action:"dmc_virtual_request"}} />}
                     {!reference && <AppointmentTerms mode="virtual" accepted={termsAccepted} onChange={setTermsAccepted} disabled={loading} />}
                     <div className="mt-8 flex flex-col-reverse justify-between gap-3 sm:flex-row">
                       <button
