@@ -2,7 +2,8 @@
 // Production-only delivery recording is independent of new appointment intake.
 import { virtualDb } from './virtual-db';
 export function virtualDeliveryConfigured(env: Record<string,string|undefined> = process.env): boolean {
-  if (env.CONTEXT !== 'production' || env.DMC_VIRTUAL_PAYMENT_MODE !== 'live' ||
+  if (env.DMC_VIRTUAL_RUNTIME_CONTEXT !== 'production' ||
+      (env.CONTEXT !== undefined && env.CONTEXT !== 'production') || env.DMC_VIRTUAL_PAYMENT_MODE !== 'live' ||
       env.DMC_VIRTUAL_AUTH_URL?.replace(/\/$/,'') !== 'https://rkjhteedzjeracuycgvt.supabase.co' ||
       !env.DMC_VIRTUAL_DATABASE_CA) return false;
   try {

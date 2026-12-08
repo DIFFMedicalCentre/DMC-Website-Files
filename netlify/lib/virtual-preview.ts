@@ -10,8 +10,8 @@ export function virtualRuntimeMode(env:Record<string,string|undefined>=process.e
   if(env.DMC_VIRTUAL_AUTH_URL?.replace(/\/$/,'')!==`https://${ref}.supabase.co`||!env.DMC_VIRTUAL_AUTH_KEY)return null;
   const portal=new URL(env.DMC_VIRTUAL_PORTAL_URL||'');
   if(portal.username||portal.password||portal.pathname!=='/'||portal.search||portal.hash)return null;
-  if(mode==='test')return env.DMC_VIRTUAL_PREVIEW_READY==='true'&&env.DMC_VIRTUAL_LIVE_READY==='false'&&env.CONTEXT!=='production'&&portal.origin==='http://localhost:8888'?'test':null;
-  if(env.CONTEXT!=='production'||env.DMC_VIRTUAL_PREVIEW_READY!=='false'||env.DMC_VIRTUAL_LIVE_READY!=='true'||env.DMC_ZOHO_PRIVACY_VERIFIED!=='true'||env.DMC_ZOHO_TEST_BOOKING_REFERENCE||portal.origin!=='https://diffmedicalcentre.com'||env.DMC_VIRTUAL_HOSPITAL_EMAIL!=='appointments@diffmedicalcentre.com'||!env.DMC_VIRTUAL_DATABASE_CA||!env.DMC_VIRTUAL_LINK_SECRET||env.DMC_VIRTUAL_LINK_SECRET.length<64||!env.RESEND_API_KEY||!env.DMC_FROM_EMAIL)return null;
+  if(mode==='test')return env.DMC_VIRTUAL_PREVIEW_READY==='true'&&env.DMC_VIRTUAL_LIVE_READY==='false'&&env.DMC_VIRTUAL_RUNTIME_CONTEXT!=='production'&&env.CONTEXT!=='production'&&portal.origin==='http://localhost:8888'?'test':null;
+  if(env.DMC_VIRTUAL_RUNTIME_CONTEXT!=='production'||(env.CONTEXT!==undefined&&env.CONTEXT!=='production')||env.DMC_VIRTUAL_PREVIEW_READY!=='false'||env.DMC_VIRTUAL_LIVE_READY!=='true'||env.DMC_ZOHO_PRIVACY_VERIFIED!=='true'||env.DMC_ZOHO_TEST_BOOKING_REFERENCE||portal.origin!=='https://diffmedicalcentre.com'||env.DMC_VIRTUAL_HOSPITAL_EMAIL!=='appointments@diffmedicalcentre.com'||!env.DMC_VIRTUAL_DATABASE_CA||!env.DMC_VIRTUAL_LINK_SECRET||env.DMC_VIRTUAL_LINK_SECRET.length<64||!env.RESEND_API_KEY||!env.DMC_FROM_EMAIL)return null;
   if(env.DMC_FLUTTERWAVE_JOHN_URL!=='https://flutterwave.com/pay/virtualcon_drjidahosa'||env.DMC_FLUTTERWAVE_ADESUWA_URL!=='https://flutterwave.com/pay/virtualcon_dradesuwa'||env.DMC_FLUTTERWAVE_OTHERS_URL!=='https://flutterwave.com/pay/virtualcon_others')return null;
   return 'live';
  }catch{return null;}
