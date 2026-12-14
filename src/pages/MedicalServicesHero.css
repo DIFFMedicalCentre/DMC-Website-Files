@@ -1,0 +1,107 @@
+/* Scoped to the More Medical Services hero. No global typography changes. */
+.dmc-more-services-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #eef8f5;
+  color: #173b45;
+  border-bottom: 1px solid #d5e9e7;
+}
+.dmc-more-services-hero__wash {
+  position: absolute;
+  inset: -12%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 79% 24%, #d2efed 0%, transparent 56%),
+    radial-gradient(ellipse at 14% 79%, #fdf9ef 0%, transparent 57%),
+    linear-gradient(115deg, #f7fbf9 8%, #e3f3f3 53%, #e5f5f0 100%);
+  background-size: 140% 140%;
+  animation: dmc-services-hero-wash 20s ease-in-out infinite alternate;
+}
+.dmc-more-services-hero__art {
+  position: absolute;
+  z-index: -1;
+  width: min(46%, 560px);
+  top: 50%;
+  right: max(0px, calc((100% - 1320px) / 2));
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.dmc-more-services-hero__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: dmc-services-hero-float 12s ease-in-out infinite alternate;
+}
+.dmc-more-services-hero__inner {
+  width: 92%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-block: clamp(3.75rem, 7.3vw, 6.5rem);
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+}
+.dmc-more-services-hero__copy { max-width: min(68%, 780px); }
+.dmc-more-services-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 1.25rem;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: #286970;
+}
+.dmc-more-services-hero__eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 2.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #48979b;
+  flex-shrink: 0;
+}
+.dmc-more-services-hero__title {
+  margin: 0;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Baskerville, Georgia, serif;
+  font-size: clamp(2.75rem, 6.1vw, 5.25rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: 1.06;
+  text-wrap: balance;
+  max-width: 760px;
+  color: #173b45;
+}
+.dmc-more-services-hero__title em {
+  font-weight: inherit;
+  color: #287b80;
+  font-style: italic;
+}
+.dmc-more-services-hero__description {
+  max-width: 580px;
+  margin: 1.5rem 0 0;
+  color: #385b62;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+@keyframes dmc-services-hero-wash {
+  from { background-position: 0% 20%; }
+  to { background-position: 100% 80%; }
+}
+@keyframes dmc-services-hero-float {
+  from { transform: translate3d(0, -7px, 0) rotate(-3deg); }
+  to { transform: translate3d(0, 9px, 0) rotate(3deg); }
+}
+@media (max-width: 767px) {
+  .dmc-more-services-hero__inner { min-height: 0; padding-block: 3.5rem 4rem; }
+  .dmc-more-services-hero__copy { max-width: 100%; }
+  .dmc-more-services-hero__art { width: 83%; right: -28%; top: 55%; opacity: .26; }
+  .dmc-more-services-hero__eyebrow { letter-spacing: .16em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dmc-more-services-hero__wash, .dmc-more-services-hero__art svg { animation: none; }
+}

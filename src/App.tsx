@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
+import MedicalServices from "./pages/MedicalServices";
 import About from "./pages/About";
 import Contact from "./pages/ContactUs";
 import Appointment from "./pages/Appointment";
@@ -33,6 +34,7 @@ const App = () => {
       <Routes>
         <Route index element={<Home />} />
         <Route path="/home" element={<Home />} />
+        <Route path="/services" element={<MedicalServices />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/appointment" element={<Appointment />} />

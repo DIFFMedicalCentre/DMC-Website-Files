@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import NavbarHome from "../components/NavbarHome";
 import Footer from "../components/Footer";
 import Counter from "../components/Counter";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import PromoModal from "../components/PromoModal";
+import MedicalServiceCards from "../components/MedicalServiceCards";
+import { featuredMedicalServices, medicalServices } from "../data/medicalServices";
 
 
 interface SlideItem {
@@ -11,14 +13,6 @@ interface SlideItem {
   eyebrow: string;
   title: string;
   description: string;
-}
-
-interface Service {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-  url?: string;
 }
 
 const slideImages: SlideItem[] = [
@@ -66,117 +60,17 @@ const slideImages: SlideItem[] = [
   },
 ];
 
-const servicesData: Service[] = [
-  {
-    id: 1,
-    title: "In-vitro Fertilization (IVF)",
-    image: "/2.jpg",
-    description:
-      "Specialized fertility and reproductive healthcare services.",
-  },
-  {
-    id: 2,
-    title: "Obstetrics & Gynecology",
-    image: "/6.jpg",
-    description:
-      "Comprehensive women's health, pregnancy and maternity care.",
-    url: "/obstetrics-gynecology",
-  },
-  {
-    id: 3,
-    title: "Paediatrics",
-    image: "/5.jpg",
-    description:
-      "Dedicated healthcare services for infants, children and adolescents.",
-  },
-  {
-    id: 4,
-    title: "Family Medicine & Therapy",
-    image: "/14.jpg",
-    description:
-      "Holistic healthcare for individuals and families.",
-  },
-  {
-    id: 5,
-    title: "Dental Clinic",
-    image: "/16.jpg",
-    description:
-      "Professional dental care and oral health services.",
-  },
-  {
-    id: 6,
-    title: "Endocrinology",
-    image: "/15.jpg",
-    description:
-      "Specialist care for hormonal and metabolic conditions.",
-  },
-  {
-    id: 7,
-    title: "Physiotherapy & Rehabilitation",
-    image: "/23.jpg",
-    description:
-      "Rehabilitation and physical therapy designed to restore mobility.",
-  },
-  {
-    id: 8,
-    title: "Laboratory Services",
-    image: "/8.jpg",
-    description:
-      "Reliable diagnostic testing supported by modern laboratory facilities.",
-  },
-  {
-    id: 9,
-    title: "Cardiology",
-    image: "/27.jpg",
-    description:
-      "Comprehensive cardiovascular care, heart health assessment and management of cardiovascular conditions.",
-    url: "/services/cardiology",
-  },
-  {
-    id: 10,
-    title: "Rapid Response",
-    image: "/21.jpg",
-    description:
-      "Prompt medical attention for urgent healthcare needs.",
-  },
-  {
-    id: 11,
-    title: "Surgery",
-    image: "/22.jpg",
-    description:
-      "Surgical services supported by experienced medical professionals.",
-  },
-  {
-    id: 12,
-    title: "Radiology",
-    image: "/20.jpg",
-    description:
-      "Diagnostic imaging services supporting accurate clinical care.",
-  },
-  {
-    id: 13,
-    title: "Eye Clinic",
-    image: "/18.jpg",
-    description:
-      "Comprehensive eye examinations and ophthalmic services.",
-  },
-  {
-    id: 14,
-    title: "Anaesthesia & Intensive Care",
-    image: "/17.jpg",
-    description:
-      "Specialized anaesthesia and critical care services.",
-  },
-  {
-    id: 15,
-    title: "E.N.T Clinic",
-    image: "/19.jpg",
-    description:
-      "Specialist care for ear, nose and throat conditions.",
-  },
-];
-
 const Home = () => {
+  const { hash, pathname, key } = useLocation();
+  useEffect(() => {
+    const id = hash.slice(1);
+    if (!id) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "auto" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash, pathname, key]);
+
   const [currentSlide, setCurrentSlide] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
 
@@ -323,7 +217,7 @@ const Home = () => {
 
                   <div>
                     <div className="text-xl font-bold sm:text-2xl">
-                      15+
+                      {medicalServices.length}
                     </div>
 
                     <div className="mt-1 text-[9px] uppercase tracking-wider text-white/60 sm:text-[10px]">
@@ -443,7 +337,7 @@ const Home = () => {
               </p>
 
               <Link
-                to="/about-us"
+                to="/about"
                 className="group mt-7 inline-flex items-center gap-3 font-bold text-cyan-700 transition-all hover:text-cyan-900"
               >
                 Discover More About Us
@@ -508,7 +402,7 @@ const Home = () => {
           SERVICES
       ====================================================== */}
 
-      <section className="bg-slate-50 py-20 sm:py-24 lg:py-32">
+      <section id="medical-services" className="scroll-mt-28 bg-slate-50 py-20 sm:py-24 lg:py-32">
         <div className="mx-auto w-[92%] max-w-[1200px]">
 
           {/* Heading */}
@@ -530,68 +424,15 @@ const Home = () => {
           </div>
 
           {/* Service cards */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {servicesData.map((service, index) => (
-              <Link
-                key={service.id}
-                to={service.url || "#"}
-                className="group overflow-hidden border border-slate-200 bg-white transition-all duration-500 hover:-translate-y-2 hover:border-cyan-200 hover:shadow-[0_25px_60px_rgba(15,60,75,0.12)]"
-                style={{
-                  animationDelay: `${index * 50}ms`,
-                }}
-              >
-                {/* Image */}
-                <div className="relative h-56 overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
+          <MedicalServiceCards services={featuredMedicalServices} selectedId={hash.slice(1)} />
 
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/10 to-transparent" />
-
-                  {/* Number */}
-                  <span className="absolute left-5 top-5 text-xs font-bold tracking-widest text-white">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  {/* Arrow */}
-                  <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-black/10 text-white backdrop-blur-sm transition-all duration-300 group-hover:border-cyan-600 group-hover:bg-cyan-600">
-                    ↗
-                  </span>
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="text-lg font-bold text-slate-800 transition-colors group-hover:text-cyan-700">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-3 min-h-[48px] text-sm leading-6 text-slate-500">
-                    {service.description}
-                  </p>
-
-                  <div className="mt-5 flex items-center gap-2 text-xs font-bold text-cyan-700">
-                    Learn More
-
-                    <span className="transition-transform duration-300 group-hover:translate-x-2">
-                      →
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          {/* All services button */}
+          {/* More services button */}
           <div className="mt-14 flex justify-center">
             <Link
               to="/services"
               className="group inline-flex min-h-[52px] items-center gap-4 border border-slate-300 bg-white px-7 text-sm font-bold text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-600 hover:bg-cyan-600 hover:text-white"
             >
-              View All Medical Services
+              View More Medical Services
 
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 →
@@ -715,7 +556,7 @@ const Home = () => {
               </div>
 
               <Counter
-                end={15}
+                end={medicalServices.length}
                 title="Medical Services"
               />
 
