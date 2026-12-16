@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import MedicalServices from "./pages/MedicalServices";
+import SurgeryDepartment from "./pages/SurgeryDepartment";
 import About from "./pages/About";
 import Contact from "./pages/ContactUs";
 import Appointment from "./pages/Appointment";
@@ -57,6 +58,7 @@ const App = () => {
         <Route path="/socials" element={<Socials />} />
         <Route path="/renaldialysisspa" element={<Renal />} />
         <Route path="/services/cardiology" element={<CardiologyPage />} />
+        <Route path="/services/surgery" element={<SurgeryDepartment />} />
       </Routes>
     </div>
   );

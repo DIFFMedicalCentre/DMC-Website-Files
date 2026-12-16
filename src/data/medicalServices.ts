@@ -77,7 +77,8 @@ const catalogue: MedicalService[] = [
     "id": "surgery",
     "title": "Surgery",
     "description": "Surgical services supported by experienced medical professionals.",
-    "image": "/22.jpg"
+    "image": "/22.jpg",
+    "url": "/services/surgery"
   },
   {
     "id": "radiology",
