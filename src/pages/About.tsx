@@ -74,9 +74,9 @@ const About = () => {
       <div className="flex flex-col md:flex-row max-w-7xl mx-auto items-center p-5 gap-2">
         {/* Overview section */}
         <div className="p-5 text-center md:text-left flex-1">
-          <h1 className="font-bold text-2xl mb-4">Overview</h1>
+          <h1 className="font-bold text-2xl mb-4">Our hospital in Abuja, Nigeria</h1>
           <p className="text-justify">
-            DIFF Medical Centre was formally known as DIFF Hospital. The Acronym
+            DIFF Medical Centre was formerly known as DIFF Hospital. The Acronym
             DIFF stands for DIVINE, FAVOUR, and FAITH. These are the names of a
             set of triplets (two boys and one girl) born to the family of the
             Chief Medical Director and the Executive Director of Administration

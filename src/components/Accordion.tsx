@@ -16,7 +16,8 @@ const Accordion: React.FC<AccordionProps> = ({
   return (
     <div className="border border-gray-300 rounded-lg mb-2 overflow-hidden">
       <button
-        onClick={onClick} // Use the passed click handler
+        onClick={onClick}
+        aria-expanded={isOpen}
         className="w-full text-left p-4 bg-cyan-950 hover:bg-sky-950 text-white rounded-md font-semibold"
         style={{ height: "50px", display: "flex", alignItems: "center" }} // Fixed height to prevent movement
       >
@@ -29,7 +30,7 @@ const Accordion: React.FC<AccordionProps> = ({
             : "max-h-0 opacity-0"
         }`}
       >
-        <p>{content}</p>
+        {typeof content === 'string' ? <p>{content}</p> : content}
       </div>
     </div>
   );

@@ -60,7 +60,7 @@ const MedicalServices = () => {
               <p className="text-sm font-medium text-slate-600">{HOME_SERVICE_LIMIT + 1}–{medicalServices.length} of {medicalServices.length} services · A–Z</p>
             </div>
             <MedicalServiceCards services={remainingMedicalServices} startIndex={HOME_SERVICE_LIMIT} selectedId={selectedId} />
-            <Link to="/home#medical-services" className="mt-8 inline-flex items-center gap-2 font-bold text-cyan-700 hover:underline">← Back to the first 15 medical services</Link>
+            <Link to="/#medical-services" className="mt-8 inline-flex items-center gap-2 font-bold text-cyan-700 hover:underline">← Back to the first 15 medical services</Link>
 
           </div>
         </section>

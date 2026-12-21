@@ -1,1 +1,3 @@
-/* /index.html 200
+# The build prepends canonical redirects and public page rewrites.
+# Keep this non-forced SPA fallback last so assets and forms still work.
+/* /spa-shell.html 200

@@ -21,8 +21,10 @@ const Footer = () => {
           <div>
             <h4 className="font-bold text-xl mb-4">Services</h4>
             <ul className="space-y-2">
+              <li><Link className="hover:underline" to="/services/ivf">IVF in Abuja</Link></li>
+              <li><Link className="hover:underline" to="/assisted-conception">Assisted conception</Link></li>
               <li>CT Scanning</li>
-              <li>Surgical Procedures</li>
+              <li><Link className="hover:underline" to="/services/surgery">Surgical Procedures</Link></li>
               <li>Emergency Care</li>
               <li>Outpatient Services</li>
               <li>Patient Assistance</li>
@@ -33,11 +35,11 @@ const Footer = () => {
           <div>
             <h4 className="font-bold text-xl mb-4">Contact Us</h4>
             <p className="font-bold">Phone:</p>
-            <p>(+234) 815 087 1200</p>
+            <p><a href="tel:+2348150871200" className="hover:underline">(+234) 815 087 1200</a></p>
             <p>(+234) 815 087 1300</p>
             <p>(+234) 704 025 7410</p>
 
-            <p>Email: info@diffmedicalcentre.com</p>
+            <p className="break-words">Email: <a href="mailto:info@diffmedicalcentre.com">info@diffmedicalcentre.com</a></p>
             <p>Working Hours: Mon - Sun: 24 Hours</p>
           </div>
 

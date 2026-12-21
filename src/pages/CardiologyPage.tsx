@@ -62,7 +62,7 @@ export default function CardiologyPage() {
             <h1>Care for your heart.<br /><em>Care for your life.</em></h1>
             <p className="cardio-lead">Thoughtful cardiovascular assessment and personalised care to help you understand, protect and look after your heart.</p>
             <div className="cardio-hero-actions">
-              <a className="cardio-btn cardio-btn-primary" href="/Appointment">Book an appointment <ArrowRight size={18} /></a>
+              <a className="cardio-btn cardio-btn-primary" href="/appointment">Book an appointment <ArrowRight size={18} /></a>
               <a className="cardio-text-link" href="#cardiology-services">Explore our services <ArrowUpRight size={17} /></a>
             </div>
             <div className="cardio-trust-row">
@@ -87,7 +87,7 @@ export default function CardiologyPage() {
             <h2>Supporting healthier hearts through <span>informed care.</span></h2>
             <p>Heart health is an important part of overall wellbeing. At DIFF Medical Centre, our Cardiology service is focused on evaluating cardiovascular concerns, supporting early identification of risk factors and helping patients make informed decisions about their care.</p>
             <p>Whether you are seeking advice about a new symptom or need continued monitoring, our team can guide you through the next steps with attention, respect and clear communication.</p>
-            <a className="cardio-inline-link" href="/Appointment">Speak with our team <ArrowRight size={17} /></a>
+            <a className="cardio-inline-link" href="/appointment">Speak with our team <ArrowRight size={17} /></a>
           </div>
           <div className="cardio-intro-photo"><img src="/26.jpg" alt="Cardiac assessment at DIFF Medical Centre" /><div className="cardio-photo-caption"><HeartPulse size={19} /><span>Care that puts people first</span></div></div>
         </div>
@@ -101,7 +101,7 @@ export default function CardiologyPage() {
               const Icon = service.icon;
               return <motion.article className="cardio-service-card" key={service.title} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .18 }} variants={fadeUp} transition={{ delay: index * .05 }}>
                 <div className="cardio-service-icon"><Icon size={23} strokeWidth={1.8} /></div><span className="cardio-card-number">0{index + 1}</span>
-                <h3>{service.title}</h3><p>{service.text}</p><a href="/Appointment" aria-label={`Enquire about ${service.title}`}><ArrowUpRight size={19} /></a>
+                <h3>{service.title}</h3><p>{service.text}</p><a href="/appointment" aria-label={`Enquire about ${service.title}`}><ArrowUpRight size={19} /></a>
               </motion.article>;
             })}
           </div>
@@ -114,7 +114,7 @@ export default function CardiologyPage() {
           <div className="cardio-conditions-image"><img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1000&q=85" alt="Medical professional using a stethoscope during patient care" /><div className="cardio-image-stamp"><HeartPulse size={25} /><span>Know your<br />heart health</span></div></div>
           <div className="cardio-conditions-copy"><span className="cardio-kicker">03 / HEART HEALTH</span><h2>Understanding the conditions we help assess</h2><p>Cardiovascular conditions can affect people in different ways. An appropriate clinical review can help identify concerns and determine a suitable care plan.</p>
             <div className="cardio-condition-list">{conditions.map(item => <div key={item}><CheckCircle2 size={18} />{item}</div>)}</div>
-            <a className="cardio-btn cardio-btn-outline" href="/Appointment">Arrange a consultation <ArrowRight size={18} /></a>
+            <a className="cardio-btn cardio-btn-outline" href="/appointment">Arrange a consultation <ArrowRight size={18} /></a>
           </div>
         </div>
       </section>
@@ -132,12 +132,12 @@ export default function CardiologyPage() {
       <section className="cardio-emergency-strip"><div className="cardio-shell"><div className="cardio-emergency-icon"><Siren size={24} /></div><div><b>Experiencing a medical emergency?</b><p>Sudden or severe chest pain, difficulty breathing, collapse or stroke symptoms need urgent medical attention. Do not wait for a routine appointment.</p></div><a href="tel:08150871200">Call DIFF <Phone size={17} /></a></div></section>
 
       <section className="cardio-faq cardio-section">
-        <div className="cardio-shell cardio-faq-grid"><div><span className="cardio-kicker">05 / NEED TO KNOW</span><h2>Frequently asked<br /><span>questions.</span></h2><p>Some helpful information before your visit. If you need further guidance, our team can assist.</p><a className="cardio-inline-link" href="/ContactUs">Contact DIFF Medical Centre <ArrowRight size={17} /></a></div>
+        <div className="cardio-shell cardio-faq-grid"><div><span className="cardio-kicker">05 / NEED TO KNOW</span><h2>Frequently asked<br /><span>questions.</span></h2><p>Some helpful information before your visit. If you need further guidance, our team can assist.</p><a className="cardio-inline-link" href="/contact">Contact DIFF Medical Centre <ArrowRight size={17} /></a></div>
           <div className="cardio-faq-list">{faqs.map((faq, i) => <details key={faq.q} open={i === 0}><summary>{faq.q}<ChevronDown size={19} /></summary><p>{faq.a}</p></details>)}</div>
         </div>
       </section>
 
-      <section className="cardio-final-cta"><div className="cardio-shell cardio-final-cta-inner"><div className="cardio-cta-mark"><HeartPulse size={30} /></div><div><span>YOUR HEART DESERVES ATTENTION</span><h2>Take the next step towards better heart health.</h2><p>Connect with DIFF Medical Centre to enquire about a cardiology consultation.</p></div><a className="cardio-btn cardio-btn-white" href="/Appointment">Book an appointment <ArrowRight size={18} /></a></div></section>
+      <section className="cardio-final-cta"><div className="cardio-shell cardio-final-cta-inner"><div className="cardio-cta-mark"><HeartPulse size={30} /></div><div><span>YOUR HEART DESERVES ATTENTION</span><h2>Take the next step towards better heart health.</h2><p>Connect with DIFF Medical Centre to enquire about a cardiology consultation.</p></div><a className="cardio-btn cardio-btn-white" href="/appointment">Book an appointment <ArrowRight size={18} /></a></div></section>
       </main>
       <Footer />
     </>

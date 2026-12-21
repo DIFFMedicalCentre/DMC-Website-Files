@@ -21,22 +21,6 @@ const App = () => {
     },
   ];
 
-  const testimonials = [
-    {
-      name: "Jane Doe",
-      feedback: "The care I received during my pregnancy was outstanding!",
-    },
-    {
-      name: "Sarah Smith",
-      feedback:
-        "Expert guidance and compassionate care throughout my treatment.",
-    },
-    {
-      name: "Emily Brown",
-      feedback: "Highly recommend their services for any women's health needs.",
-    },
-  ];
-
   return (
     <>
       <Navbar />
@@ -75,23 +59,15 @@ const App = () => {
           </div>
         </section>
 
-        {/* Testimonials Section */}
-        <section className="py-16 px-8 bg-gray-50">
-          <h2 className="text-3xl font-bold text-center mb-8">
-            Patient Testimonials
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <div
-                key={index}
-                className="bg-white shadow-lg rounded-lg p-6 hover:scale-105 transform transition duration-300"
-              >
-                <p className="italic">"{testimonial.feedback}"</p>
-                <h3 className="mt-4 text-blue-950 font-semibold">
-                  {testimonial.name}
-                </h3>
-              </div>
-            ))}
+        <section className="bg-white px-6 py-14 text-center">
+          <h2 className="text-3xl font-bold text-blue-950">Planning a fertility consultation?</h2>
+          <p className="mx-auto mt-4 max-w-xl leading-7 text-slate-600">
+            Find out how our IVF team arranges appointments in Abuja and what questions
+            to bring to your first visit.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-6 font-semibold text-cyan-800 underline underline-offset-4">
+            <a href="/services/ivf">IVF at DIFF Medical Centre</a>
+            <a href="/assisted-conception">Guide to assisted conception</a>
           </div>
         </section>
 
@@ -104,7 +80,7 @@ const App = () => {
             Get the best care from our experienced specialists.
           </p>
           <a
-            href="#"
+            href="/appointment"
             className="px-6 py-3 bg-white text-blue-950 font-semibold rounded-lg hover:bg-gray-200 transition-all"
           >
             Book Now

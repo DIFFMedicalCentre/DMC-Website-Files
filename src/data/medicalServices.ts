@@ -13,121 +13,122 @@ export interface MedicalService {
 const catalogue: MedicalService[] = [
   {
     "id": "ivf",
-    "title": "In-vitro Fertilization (IVF)",
-    "description": "Specialized fertility and reproductive healthcare services.",
-    "image": "/2.jpg"
+    "title": "In Vitro Fertilisation (IVF)",
+    "description": "IVF and assisted conception in Abuja. Find out what to expect and how to arrange a visit.",
+    "url": "/services/ivf",
+    "image": "/optimised/service-2.webp"
   },
   {
     "id": "obstetrics-gynecology",
     "title": "Obstetrics & Gynecology",
     "description": "Comprehensive women's health, pregnancy and maternity care.",
-    "image": "/6.jpg",
+    "image": "/optimised/service-6.webp",
     "url": "/obstetrics-gynecology"
   },
   {
     "id": "paediatrics",
     "title": "Paediatrics",
     "description": "Dedicated healthcare services for infants, children and adolescents.",
-    "image": "/5.jpg"
+    "image": "/optimised/service-5.webp"
   },
   {
     "id": "family-medicine-therapy",
     "title": "Family Medicine & Therapy",
     "description": "Holistic healthcare for individuals and families.",
-    "image": "/14.jpg"
+    "image": "/optimised/service-14.webp"
   },
   {
     "id": "dental-clinic",
     "title": "Dental Clinic",
     "description": "Professional dental care and oral health services.",
-    "image": "/16.jpg"
+    "image": "/optimised/service-16.webp"
   },
   {
     "id": "endocrinology",
     "title": "Endocrinology",
     "description": "Specialist care for hormonal and metabolic conditions.",
-    "image": "/15.jpg"
+    "image": "/optimised/service-15.webp"
   },
   {
     "id": "physiotherapy-rehabilitation",
     "title": "Physiotherapy & Rehabilitation",
     "description": "Rehabilitation and physical therapy designed to restore mobility.",
-    "image": "/23.jpg"
+    "image": "/optimised/service-23.webp"
   },
   {
     "id": "laboratory-services",
     "title": "Laboratory Services",
     "description": "Reliable diagnostic testing supported by modern laboratory facilities.",
-    "image": "/8.jpg"
+    "image": "/optimised/service-8.webp"
   },
   {
     "id": "cardiology",
     "title": "Cardiology",
     "description": "Comprehensive cardiovascular care, heart health assessment and management of cardiovascular conditions.",
-    "image": "/27.jpg",
+    "image": "/optimised/service-27.webp",
     "url": "/services/cardiology"
   },
   {
     "id": "rapid-response",
     "title": "Rapid Response",
     "description": "Prompt medical attention for urgent healthcare needs.",
-    "image": "/21.jpg"
+    "image": "/optimised/service-21.webp"
   },
   {
     "id": "surgery",
     "title": "Surgery",
     "description": "Surgical services supported by experienced medical professionals.",
-    "image": "/22.jpg",
+    "image": "/optimised/service-22.webp",
     "url": "/services/surgery"
   },
   {
     "id": "radiology",
     "title": "Radiology",
     "description": "Diagnostic imaging services supporting accurate clinical care.",
-    "image": "/20.jpg"
+    "image": "/optimised/service-20.webp"
   },
   {
     "id": "eye-clinic",
     "title": "Eye Clinic",
     "description": "Comprehensive eye examinations and ophthalmic services.",
-    "image": "/18.jpg"
+    "image": "/optimised/service-18.webp"
   },
   {
     "id": "anaesthesia-intensive-care",
     "title": "Anaesthesia & Intensive Care",
     "description": "Specialized anaesthesia and critical care services.",
-    "image": "/17.jpg"
+    "image": "/optimised/service-17.webp"
   },
   {
     "id": "ent-clinic",
     "title": "E.N.T Clinic",
     "description": "Specialist care for ear, nose and throat conditions.",
-    "image": "/19.jpg"
+    "image": "/optimised/service-19.webp"
   },
   {
     "id": "accident-emergency",
     "title": "Accident & Emergency",
     "description": "Urgent medical assessment and care for acute illness and injury.",
-    "image": "/28.jpg"
+    "image": "/optimised/service-28.webp"
   },
   {
     "id": "general-out-patient-service",
     "title": "General Out-Patient Service",
     "description": "General medical consultations, routine assessment and follow-up care for outpatients.",
-    "image": "/29.jpg"
+    "image": "/optimised/service-29.webp"
   },
   {
     "id": "renal-dialysis-spa",
     "title": "Renal Dialysis Spa",
     "description": "Dialysis care and support for patients with kidney conditions.",
-    "image": "/30.jpg",
+    "image": "/optimised/service-30.webp",
     "url": "/renaldialysisspa"
   },
   {
     "id": "urology-andrology-clinic",
     "title": "Urology & Andrology Clinic",
     "description": "Consultations for urinary tract and male reproductive health concerns.",
-    "image": "/31.jpg",
+    "image": "/optimised/service-31.webp",
     "url": "/andrology"
   }
 ];
@@ -140,7 +141,7 @@ export const HOME_SERVICE_LIMIT = 15;
 export const featuredMedicalServices = medicalServices.slice(0, HOME_SERVICE_LIMIT);
 export const remainingMedicalServices = medicalServices.slice(HOME_SERVICE_LIMIT);
 export const serviceDirectoryUrl = (id: string) =>
-  `${featuredMedicalServices.some((service) => service.id === id) ? "/home" : "/services"}#${id}`;
+  `${featuredMedicalServices.some((service) => service.id === id) ? "/" : "/services"}#${id}`;
 
 // Keep existing specialist routes; navigate to the relevant directory card otherwise.
 export const medicalServiceLinks = [

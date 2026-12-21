@@ -3,7 +3,6 @@ import NavbarHome from "../components/NavbarHome";
 import Footer from "../components/Footer";
 import Counter from "../components/Counter";
 import { Link, useLocation } from "react-router-dom";
-import PromoModal from "../components/PromoModal";
 import MedicalServiceCards from "../components/MedicalServiceCards";
 import { featuredMedicalServices, medicalServices } from "../data/medicalServices";
 
@@ -17,47 +16,56 @@ interface SlideItem {
 
 const slideImages: SlideItem[] = [
   {
-    image: "/1.jpg",
+    image: "/optimised/photo-1.webp",
     eyebrow: "COMPASSIONATE • PROFESSIONAL • TRUSTED",
-    title: "Quality Healthcare You Can Trust",
+    title: "Specialist hospital in Abuja, Nigeria",
     description:
-      "Comprehensive medical care delivered by experienced professionals in a modern healthcare environment.",
+      "Visit DIFF Medical Centre in Gudu District for fertility care, maternity services, paediatrics, surgery and more.",
   },
   {
     image: "/2.jpg",
-    eyebrow: "20+ YEARS OF HEALTHCARE EXCELLENCE",
-    title: "Your Health Is Our Priority",
+    eyebrow: "FERTILITY CARE IN ABUJA",
+    title: "IVF and assisted conception",
     description:
-      "From preventive care to specialist treatment, we are committed to putting patients at the heart of everything we do.",
+      "Meet our fertility team, prepare for your first consultation and find out how to arrange an IVF visit in Abuja.",
   },
   {
-    image: "/3.jpg",
+    image: "/optimised/photo-3.webp",
     eyebrow: "STATE-OF-THE-ART MEDICAL FACILITY",
     title: "Modern Medicine. Personal Care.",
     description:
       "Experience advanced healthcare services in a comfortable, safe and patient-focused environment.",
   },
   {
-    image: "/4.jpg",
+    image: "/optimised/photo-4.webp",
     eyebrow: "SPECIALIST MEDICAL SERVICES",
     title: "Expert Care Across Multiple Specialties",
     description:
       "Access a wide range of medical, surgical, diagnostic and therapeutic services under one roof.",
   },
   {
-    image: "/5.jpg",
+    image: "/optimised/photo-5.webp",
     eyebrow: "PATIENT-CENTRED HEALTHCARE",
     title: "Here For You, Every Step Of The Way",
     description:
       "Our team works with you to provide personalized care and support throughout your healthcare journey.",
   },
   {
-    image: "/6.jpg",
+    image: "/optimised/photo-6.webp",
     eyebrow: "QUALITY HEALTHCARE",
     title: "Committed To Excellence In Healthcare",
     description:
       "Our healthcare professionals combine experience, compassion and modern medical practice to serve you better.",
   },
+];
+
+const slideAlt = [
+  "The DIFF Medical Centre team",
+  "A member of the fertility team using a laboratory microscope",
+  "Hospital reception and waiting area",
+  "IVF laboratory workstations",
+  "A doctor examining a child",
+  "An antenatal ultrasound examination",
 ];
 
 const Home = () => {
@@ -78,7 +86,7 @@ const Home = () => {
    * Automatically move the hero slider every 6 seconds.
    */
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setCurrentSlide((previous) =>
@@ -110,7 +118,6 @@ const Home = () => {
 
       <NavbarHome />
 
-      <PromoModal />
 
       {/* =====================================================
           HERO SLIDER
@@ -122,9 +129,12 @@ const Home = () => {
         onMouseLeave={() => setIsPaused(false)}
       >
         {/* Slides */}
-        {slideImages.map((slide, index) => (
+        {slideImages.map((slide, index) => {
+          const Heading = index === 0 ? "h1" : "h2";
+          return (
           <div
             key={slide.image}
+            aria-hidden={index !== currentSlide}
             className={`absolute inset-0 transition-all duration-[1200ms] ease-in-out ${
               index === currentSlide
                 ? "visible scale-100 opacity-100"
@@ -132,11 +142,15 @@ const Home = () => {
             }`}
           >
             {/* Background Image */}
-            <img
-              src={slide.image}
-              alt={slide.title}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+            {(index === 0 || index === currentSlide || index === (currentSlide + 1) % slideImages.length || index === (currentSlide + slideImages.length - 1) % slideImages.length) && (
+              <img
+                src={slide.image}
+                alt={slideAlt[index]}
+                decoding="async"
+                loading={index === 0 || index === currentSlide ? "eager" : "lazy"}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
 
             {/* Dark professional hospital overlay */}
             <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/65 to-slate-900/20" />
@@ -144,7 +158,7 @@ const Home = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
 
             {/* Hero Content */}
-            <div className="relative z-10 mx-auto flex h-full w-[92%] max-w-[1200px] items-center">
+            <div className="relative z-10 mx-auto flex h-full w-[92%] max-w-[1200px] items-center lg:w-[calc(100%-160px)]">
               <div
                 className={`max-w-[700px] text-white transition-all delay-300 duration-1000 ${
                   index === currentSlide
@@ -160,9 +174,9 @@ const Home = () => {
 </div>
 
                 {/* Heading */}
-                <h1 className="max-w-[750px] text-4xl font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl md:text-6xl lg:text-[5rem]">
+                <Heading className="max-w-[750px] text-4xl font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl md:text-6xl lg:text-[5rem]">
                   {slide.title}
-                </h1>
+                </Heading>
 
                 {/* Description */}
                 <p className="mt-6 max-w-[620px] text-sm leading-7 text-white/80 sm:text-base sm:leading-8 lg:text-lg">
@@ -182,10 +196,10 @@ const Home = () => {
                   </Link>
 
                   <Link
-                    to="/contact"
+                    to={index === 1 ? "/services/ivf" : "/contact"}
                     className="inline-flex min-h-[52px] items-center justify-center border border-white/50 bg-white/5 px-7 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white hover:text-slate-900"
                   >
-                    Contact Us
+                    {index === 1 ? "Explore IVF care" : "Contact Us"}
                   </Link>
                 </div>
 
@@ -228,7 +242,8 @@ const Home = () => {
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
 
         {/* ===================================================
             SLIDER ARROWS
@@ -324,16 +339,20 @@ const Home = () => {
             {/* Description */}
             <div>
               <p className="text-base leading-8 text-slate-600 sm:text-lg">
-                DIFF Medical Centre is a renowned state-of-the-art medical
-                facility committed to providing comprehensive and quality
-                healthcare services.
+                DIFF Medical Centre is a multispecialty hospital in Gudu District,
+                Abuja, Nigeria. Our teams provide care for adults and children,
+                from outpatient consultations and diagnostic tests to surgery
+                and emergency care.
               </p>
 
               <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
-                With over 13 years of healthcare, training and professional
-                experience, we have grown to provide a world-class facility
-                offering a broad range of medical services and specialist
-                care.
+                If you’re planning a family, explore our{" "}
+                <Link to="/services/ivf" className="font-semibold text-cyan-800 underline underline-offset-4">IVF service in Abuja</Link>
+                {" "}or read our{" "}
+                <Link to="/assisted-conception" className="font-semibold text-cyan-800 underline underline-offset-4">guide to assisted conception</Link>.
+                {" "}You can also meet our{" "}
+                <Link to="/consultants" className="font-semibold text-cyan-800 underline underline-offset-4">consultants</Link>
+                {" "}and check their clinic hours before you travel.
               </p>
 
               <Link
@@ -347,6 +366,17 @@ const Home = () => {
               </Link>
             </div>
           </div>
+
+          {/* Keep the renal promotion visible without covering the page. */}
+          <aside className="mt-14 flex flex-col items-start gap-5 bg-cyan-50 p-5 sm:flex-row sm:items-center sm:p-6">
+            <img src="/optimised/service-30.webp" loading="lazy" width="120" height="80"
+              className="h-20 w-[120px] shrink-0 object-cover" alt="Renal Dialysis Spa" />
+            <div className="grow">
+              <h2 className="text-xl font-semibold tracking-tight text-slate-900">Introducing the Renal Dialysis Spa</h2>
+              <p className="mt-1 text-slate-600">Where healing feels like home</p>
+            </div>
+            <Link to="/renaldialysisspa" className="shrink-0 font-semibold text-cyan-800 underline underline-offset-4">Explore dialysis care</Link>
+          </aside>
 
           {/* Feature cards */}
           <div className="mt-20 grid border-t border-slate-200 pt-10 md:grid-cols-3">
@@ -417,9 +447,9 @@ const Home = () => {
             </h2>
 
             <p className="mt-5 text-base leading-7 text-slate-500 sm:text-lg sm:leading-8">
-              Explore our range of medical, diagnostic, surgical and
-              therapeutic services designed to meet the diverse healthcare
-              needs of our patients.
+              Explore our medical, surgical and diagnostic services. If you are
+              comparing options, see our guide to{" "}
+              <Link to="/whyus" className="text-cyan-800 underline underline-offset-4">choosing a hospital in Nigeria</Link>.
             </p>
           </div>
 
@@ -450,7 +480,8 @@ const Home = () => {
 
         {/* Background */}
         <img
-          src="/6.jpg"
+          src="/optimised/photo-6.webp"
+          loading="lazy"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-20"

@@ -14,7 +14,7 @@
 
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/spa-shell.html"
   status = 200
 
 # Payment return parameters are untrusted and should not be forwarded to other sites.

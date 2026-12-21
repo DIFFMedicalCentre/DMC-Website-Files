@@ -24,7 +24,7 @@ const Andrology = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          Introducing Our New Andrology Service Unit
+          Andrology and male fertility in Abuja
         </motion.h1>
         <motion.p
           className="mt-4 text-sm md:text-xl text-gray-600 max-w-2xl"
@@ -32,8 +32,8 @@ const Andrology = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 1 }}
         >
-          At DIFF Medical Centre, we are redefining reproductive health with
-          world-class fertility and men’s healthcare solutions.
+          Explore male fertility care at DIFF Medical Centre and learn how it
+          fits into an <a href="/assisted-conception" className="font-semibold text-cyan-800 underline">assisted conception assessment</a>.
         </motion.p>
       </section>
 

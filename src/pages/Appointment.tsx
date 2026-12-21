@@ -11,7 +11,7 @@ const consultationOptions = [
     image:
       "https://img.freepik.com/premium-vector/medical-consultation-white-background_186616-1704.jpg",
     imageAlt: "Illustration of an in-person medical consultation",
-    href: "/InPersonBookNow",
+    href: "/inpersonbooknow",
     buttonText: "Book Physical Appointment",
     tag: "In-person care",
     icon: (
@@ -34,7 +34,7 @@ const consultationOptions = [
     image:
       "https://img.freepik.com/free-vector/organic-flat-customer-support-illustrated_23-2148923865.jpg",
     imageAlt: "Illustration representing a virtual consultation",
-    href: "/VirtualBookNow",
+    href: "/virtualbooknow",
     buttonText: "Book Virtual Appointment",
     tag: "Online consultation",
     icon: (

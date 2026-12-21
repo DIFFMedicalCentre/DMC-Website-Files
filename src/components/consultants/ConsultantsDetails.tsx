@@ -1,42 +1,21 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import { consultantsData } from "./ConsultantsData";
 import { motion } from "framer-motion";
 
-// Define Consultant Type
-interface Consultant {
-  id: number;
-  name: string;
-  email: string;
-  specialty: string;
-  position: string;
-  user_image: string;
-  bioData: { title: string; details: string[] }[];
-}
-
 const ConsultantDetails = () => {
   const { id } = useParams<{ id?: string }>();
-  const [consultantInfo, setConsultantInfo] = useState<Consultant | null>(null);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (id) {
-      const consultantId = Number(id);
-      if (!isNaN(consultantId)) {
-        const consultant = consultantsData.find(
-          (consultant) => consultant.id === consultantId
-        );
-        setConsultantInfo(consultant || null);
-      }
-    }
-  }, [id]);
+  const consultantInfo = consultantsData.find(person => String(person.id) === id);
 
   if (!consultantInfo) {
     return (
       <div className="grid h-screen place-items-center px-4 text-center">
-        {id ? "Consultant not found." : "Loading info..."}
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Consultant not found</h1>
+          <a href="/consultants" className="mt-4 inline-block text-cyan-800 underline">View all consultants</a>
+        </div>
       </div>
     );
   }
@@ -74,6 +53,7 @@ const ConsultantDetails = () => {
         >
           {consultantInfo.name}
         </motion.h1>
+        <p className="mt-2 text-center font-medium text-slate-700">{consultantInfo.specialty}</p>
         <motion.a
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

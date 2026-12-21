@@ -23,7 +23,7 @@ const ContactUs = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              DIFF MEDICAL CENTRE
+              Contact DIFF Medical Centre
             </motion.h1>
 
             <motion.p
@@ -42,7 +42,7 @@ const ContactUs = () => {
       <div className="flex flex-col lg:flex-row p-4 max-w-7xl mx-auto justify-center items-center gap-6">
         {/* Contact Form */}
         <div className="w-full lg:w-1/2 mx-auto p-6 bg-white shadow-lg rounded-lg">
-          <h1 className="text-2xl font-bold text-center mb-6">Contact Us</h1>
+          <h2 className="text-2xl font-bold text-center mb-6">Contact Us</h2>
 
           <PrivacyNotice purpose="contact" />
           <form className="space-y-4">
@@ -108,10 +108,10 @@ const ContactUs = () => {
 
         {/* Google Map */}
         <div className="shadow-lg rounded-lg w-full lg:w-1/2 p-4">
-          <h1 className="text-3xl font-bold mb-6 text-center text-red-500 flex items-center justify-center gap-2">
+          <h2 className="text-3xl font-bold mb-6 text-center text-red-500 flex items-center justify-center gap-2">
             Locate Us - On Map
             <SiGooglemaps />
-          </h1>
+          </h2>
 
           <div className="mb-6">
             <p className="text-lg mb-4 text-center">
@@ -157,7 +157,7 @@ const ContactUs = () => {
               <h3 className="text-xl font-semibold mb-2 text-red-700">
                 Emergency
               </h3>
-              <p className="text-lg">(+234) 08150871300</p>
+              <a className="text-lg hover:underline" href="tel:+2348150871300">+234 8150871300</a>
             </motion.div>
 
             <motion.div
@@ -168,7 +168,7 @@ const ContactUs = () => {
               <h3 className="text-xl font-semibold mb-2 text-red-700">
                 Front Desk
               </h3>
-              <p className="text-lg">(+234) 08150871200</p>
+              <a className="text-lg hover:underline" href="tel:+2348150871200">+234 8150871200</a>
             </motion.div>
 
             <motion.div
@@ -179,7 +179,7 @@ const ContactUs = () => {
               <h3 className="text-xl font-semibold mb-2 text-red-700">
                 Secretary
               </h3>
-              <p className="text-lg">(+234) 07025857235</p>
+              <a className="text-lg hover:underline" href="tel:+2347025857235">+234 7025857235</a>
             </motion.div>
 
             <motion.div
@@ -190,7 +190,7 @@ const ContactUs = () => {
               <h3 className="text-xl font-semibold mb-2 text-red-700">
                 Complaints & Corporate Relations
               </h3>
-              <p className="text-lg">(+234) 07025463182</p>
+              <a className="text-lg hover:underline" href="tel:+2347025463182">+234 7025463182</a>
             </motion.div>
           </div>
         </div>
@@ -256,7 +256,7 @@ const ContactUs = () => {
           </p>
 
           <Link
-            to="/Appointment"
+            to="/appointment"
             className="inline-block bg-blue-950 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-blue-900 transition-all duration-300 ease-in-out"
           >
             Click Here to Book an Appointment
@@ -265,7 +265,7 @@ const ContactUs = () => {
           {/* Socials Link */}
           <div className="mt-6">
             <Link
-              to="/Socials"
+              to="/socials"
               className="inline-block bg-blue-950 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-blue-900 transition-all duration-300 ease-in-out"
             >
               Visit Our Socials
