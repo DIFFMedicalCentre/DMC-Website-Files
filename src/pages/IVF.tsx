@@ -776,35 +776,33 @@ export default function IVFPage() {
       {/* SURROGACY */}
       <section id="surrogacy" className="scroll-mt-20 px-6 py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="ivf-reveal max-w-3xl">
-            <p className="font-bold uppercase tracking-widest text-cyan-700">Another pathway to parenthood</p>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-5xl">Understanding surrogacy.</h2>
-            <p className="mt-5 text-lg leading-8 text-slate-600">
-              Surrogacy is an arrangement in which a woman carries a pregnancy
-              for an intended parent or parents. It involves medical,
-              psychological, ethical and legal considerations and requires
-              careful planning.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <article className="ivf-reveal rounded-3xl bg-cyan-50 p-8">
-              <Baby size={32} className="text-cyan-800" />
-              <h3 className="mt-5 text-2xl font-bold">Gestational surrogacy</h3>
-              <p className="mt-4 leading-7 text-slate-600">
-                An embryo created through IVF is transferred to the surrogate.
-                The surrogate does not provide the egg used to create the
-                embryo.
-              </p>
-            </article>
-            <article className="ivf-reveal rounded-3xl bg-slate-100 p-8">
-              <HeartHandshake size={32} className="text-cyan-800" />
-              <h3 className="mt-5 text-2xl font-bold">Traditional surrogacy</h3>
-              <p className="mt-4 leading-7 text-slate-600">
-                In traditional surrogacy, the person carrying the pregnancy also provides the egg and therefore has a genetic connection to the child.
-                
-              </p>
-            </article>
-          </div>
+          <div className="ivf-reveal mx-auto max-w-3xl text-center">
+  <p className="font-bold uppercase tracking-widest text-cyan-700">
+    Another pathway to parenthood
+  </p>
+
+  <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-5xl">
+    Understanding surrogacy.
+  </h2>
+
+  <p className="mt-5 text-lg leading-8 text-slate-600">
+    Surrogacy is an arrangement in which a woman carries a pregnancy
+    for an intended parent or parents. It involves medical,
+    psychological, ethical and legal considerations and requires
+    careful planning.
+  </p>
+</div>
+          <div className="mt-10 flex justify-center">
+  <article className="ivf-reveal w-full max-w-xl rounded-3xl bg-cyan-50 p-8">
+    <Baby size={32} className="text-cyan-800" />
+    <h3 className="mt-5 text-2xl font-bold">Gestational surrogacy</h3>
+    <p className="mt-4 leading-7 text-slate-600">
+      An embryo created through IVF is transferred to the surrogate.
+      The surrogate does not provide the egg used to create the
+      embryo.
+    </p>
+  </article>
+</div>
           <div className="mt-8 rounded-3xl border border-slate-200 p-8">
             <h3 className="text-2xl font-bold text-slate-900">What does the process involve?</h3>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
