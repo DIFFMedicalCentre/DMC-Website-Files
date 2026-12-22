@@ -94,6 +94,12 @@ export const pages: PublicPage[] = [
     image: "/optimised/service-27.webp",
   },
   {
+    path: "/services/pharmacy", label: "Pharmacy", service: "Hospital pharmacy", type: "MedicalWebPage",
+    title: "24-Hour Pharmacy in Abuja | DIFF Medical Centre",
+    description: "Visit DIFF Medical Centre’s pharmacy in Gudu, Abuja, for prescriptions, medicine reviews and counselling. Open 24 hours, including public holidays.",
+    image: "/pharmacy/pharmacy-hero.webp",
+  },
+  {
     path: "/services/surgery", label: "Surgery", service: "Surgery",
     title: "Surgery Department in Abuja | DIFF Medical Centre",
     description: "Search the surgical procedure directory at DIFF Medical Centre in Abuja and contact the hospital about a surgical consultation.",
@@ -110,6 +116,7 @@ export const pages: PublicPage[] = [
 export const redirects: Record<string,string> = {
   "/home": "/", "/contactus": "/contact",
   "/ivf": ivfPath, "/services/coming-soon/ivf": ivfPath,
+  "/pharmacy": "/services/pharmacy", "/services/coming-soon/pharmacy": "/services/pharmacy",
   "/services/coming-soon/surgery": "/services/surgery",
 };
 

@@ -212,10 +212,7 @@ export default function IVFPage() {
         <div className="ivf-hero-halo" aria-hidden="true" />
         <div className="ivf-wrap ivf-hero-grid">
           <div className="ivf-hero-copy">
-            <nav aria-label="Breadcrumb" className="ivf-breadcrumb">
-              <Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/services">Medical services</Link><span aria-hidden="true">/</span><span aria-current="page">IVF</span>
-            </nav>
-            <p className="ivf-kicker"><span /> DIFF MEDICAL CENTRE · ABUJA</p>
+
             <h1>In-vitro Fertilization <span>(IVF)</span></h1>
             <p className="ivf-tagline">Your journey to parenthood starts here.</p>
             <p className="ivf-hero-description">Explore assisted reproductive technology, IVF and surrogacy. Understand each stage of treatment, the decisions involved and the support available along the way.</p>

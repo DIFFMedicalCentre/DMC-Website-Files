@@ -19,6 +19,7 @@ import Renal from "./pages/RenalDialysisSpa";
 import CardiologyPage from "./pages/CardiologyPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import IVF from "./pages/IVF";
+import Pharmacy from "./pages/Pharmacy";
 import AssistedConception from "./pages/AssistedConception";
 
 // Load transactional screens only on their own routes.
@@ -39,6 +40,9 @@ const App = () => (
         <Route path="/home" element={<Home />} />
         <Route path="/services" element={<MedicalServices />} />
         <Route path={ivfPath} element={<IVF />} />
+        <Route path="/services/pharmacy" element={<Pharmacy />} />
+        <Route path="/pharmacy" element={<Navigate replace to="/services/pharmacy" />} />
+        <Route path="/services/coming-soon/pharmacy" element={<Navigate replace to="/services/pharmacy" />} />
         <Route path={guidePath} element={<AssistedConception />} />
         <Route path="/ivf" element={<Navigate replace to={ivfPath} />} />
         <Route path="/services/coming-soon/ivf" element={<Navigate replace to={ivfPath} />} />

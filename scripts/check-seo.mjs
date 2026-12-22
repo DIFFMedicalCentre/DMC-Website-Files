@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { join } from "node:path";
 const host = "https://diffmedicalcentre.com";
-const publicPaths = ["/", "/services/ivf", "/assisted-conception", "/whyus", "/consultants", "/appointment", "/services/surgery", "/contact"];
+const publicPaths = ["/", "/services/ivf", "/assisted-conception", "/whyus", "/consultants", "/appointment", "/services/pharmacy", "/services/surgery", "/contact"];
 const live = process.argv.includes("--live");
 const file = name => readFile(join("dist", name), "utf8");
 async function fetchOrRead(path, name, type) {
@@ -53,8 +53,17 @@ for (const loc of locs) {
   assert.equal((html.match(/<h1(\s|>)/g) || []).length, 1, "Check headings at " + path);
   assert.doesNotMatch(html, /dmc-soon-title|Consultant not found|href="\/services\/coming-soon\/ivf"/);
   if (path === "/") {
+    assert.match(html, /id="pharmacy"[^>]*>\s*<a[^>]+href="\/services\/pharmacy"/);
     assert.match(html, /id="ivf"[^>]*>.*?href="\/services\/ivf"/s);
     assert.ok(html.includes('href="/assisted-conception"'));
+  }
+  if (path === "/services/pharmacy") {
+    for (const id of ["about-pharmacy", "pharmacy-services", "medication-safety", "our-pharmacists", "opening-hours"]) {
+      assert.ok(html.includes('id="' + id + '"') && html.includes('href="#' + id + '"'), "Missing Pharmacy section or link: " + id);
+    }
+    assert.ok(graph.some(v => v["@type"] === "Service" && v.url === loc));
+    assert.ok(graph.some(v => v["@type"] === "BreadcrumbList"));
+    assert.ok(html.includes('href="tel:+2348150871200"'));
   }
   if (path === "/services/ivf") {
     assert.match(html, /IVF administrators/);
@@ -64,6 +73,15 @@ for (const loc of locs) {
 const shell = await fetchOrRead("/services/coming-soon/paediatrics", "spa-shell.html", /text\/html/i);
 assert.match(shell, /name="robots" content="noindex/);
 assert.doesNotMatch(shell, /rel="canonical"|application\/ld\+json/);
+for (const alias of ["/pharmacy", "/services/coming-soon/pharmacy"]) {
+  if (live) {
+    const res = await fetch(host + alias, {redirect: "manual", signal: AbortSignal.timeout(20000)});
+    assert.ok([301, 308].includes(res.status), "Check the redirect for " + alias);
+    assert.equal(new URL(res.headers.get("location"), host).href.replace(/\/$/, ""), host + "/services/pharmacy");
+  } else {
+    assert.ok((await file("_redirects")).split(/\r?\n/).includes(alias + " /services/pharmacy 301"));
+  }
+}
 if (live) {
   const response = await fetch(host + "/services/coming-soon/ivf", { redirect: "manual", signal: AbortSignal.timeout(20000) });
   assert.ok([301, 308].includes(response.status), "Check the old IVF URL");
@@ -74,4 +92,4 @@ if (live) {
   assert.equal(rules.at(-1), "/* /spa-shell.html 200");
   for (const name of ["feedbackform.html", "thankspage.html"]) assert.match(await file(name), /name="robots" content="noindex/);
 }
-console.log("PASS – " + locs.length + " public pages, one canonical per page, titles, descriptions, structured data, IVF links, sitemap, robots and fallback (" + (live ? "production" : "local build") + ").");
+console.log("PASS – " + locs.length + " public pages, one canonical per page, titles, descriptions, structured data, IVF and Pharmacy links, sitemap, robots and fallback (" + (live ? "production" : "local build") + ").");

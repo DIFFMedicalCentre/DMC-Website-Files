@@ -50,6 +50,13 @@ const catalogue: MedicalService[] = [
     "image": "/optimised/service-15.webp"
   },
   {
+    "id": "pharmacy",
+    "title": "Pharmacy",
+    "description": "Prescription dispensing and guidance on how to use your medicines safely.",
+    "image": "/optimised/service-pharmacy.webp",
+    "url": "/services/pharmacy"
+  },
+  {
     "id": "physiotherapy-rehabilitation",
     "title": "Physiotherapy & Rehabilitation",
     "description": "Rehabilitation and physical therapy designed to restore mobility.",
